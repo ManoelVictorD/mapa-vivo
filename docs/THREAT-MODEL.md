@@ -65,3 +65,27 @@ superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
    bundle nem é exposta à rede). Verificado: 35/35 testes, lint, typecheck
    e build passam com o override. Se o vitest for atualizado para 4.x/5.x
    no futuro, o override pode ser removido.
+6. **maplibre-gl 4.7.1 tinha XSS crítico (GHSA-jrc7-96c5-q579).** CORRIGIDO:
+   `overrides` fixa maplibre-gl em 5.24.1 (primeira versão com o fix).
+   O deck.gl aceita `^4.5.1 || ^5.0.0 || ^6.0.0`, então 5.24.1 é
+   compatível por declaração do próprio deck.gl. Verificado: testes, lint,
+   typecheck e build passam.
+7. **image-size 0.7.4 tinha DoS alto (GHSA-w3rx-r6r6-pgpr).** CORRIGIDO:
+   `overrides` fixa image-size em 2.0.3 (primeira versão com o fix). O
+   único consumidor é o CLI do texture-compressor (`getImageSize(path)`,
+   ferramenta offline — não vai para o bundle do navegador e não é
+   invocado por nenhum script do projeto); a chamada `imageSize(path)` é
+   compatível com a 2.x. Verificado: testes, lint, typecheck e build
+   passam; o bundle não contém image-size.
+8. **Vulnerabilidades MODERADAS restantes (não bloqueiam o `npm audit
+   --audit-level=high` do CI, mas são conhecidas).** Fix exigiria major
+   bump — decisão do mantenedor (via Dependabot), não aplicado aqui:
+   echarts 5.6.0 XSS (GHSA-fgmj-fm8m-jvvx, fix 6.1.0 — major; echarts é
+   dependência direta e está no bundle; o XSS exige conteúdo malicioso
+   injetado nos dados do gráfico, e os dados são sintéticos/locais);
+   @vitest/mocker (GHSA-82fw-gwwq-j7x9, GHSA-qxg6-89mg-rqv8, fix vitest
+   4.1.12 — dev-only); esbuild 0.21.5 (GHSA-67mh-4wv8-2f99, fix vite
+   8.4.1 — dev-only, dev server local); fflate (GHSA-px8p-9vwx-vf98,
+   fix deck.gl 9.0.6 — DoS por ZIP malformado, fora do fluxo do app);
+   minimatch 9.0.9 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, fix via
+   typescript-eslint — dev-only). Revisar a cada bump do Dependabot.
