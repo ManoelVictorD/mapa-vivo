@@ -34,12 +34,12 @@ superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
 
 | Camada | Controle |
 |---|---|
-| Cálculo | Estado é função pura e determinística das entregas (`stateAtTime`); 35 testes automatizados, incluindo o CSV de exemplo e a integridade dos dados sintéticos |
+| Cálculo | Estado é função pura e determinística das entregas (`stateAtTime`); 42 testes automatizados, incluindo o CSV de exemplo, a integridade dos dados sintéticos e o tema VivaLog/WareTrack (`tests/theme.test.ts`) |
 | Entrada | Parser de CSV validado e limitado (máx. 5.000 linhas; acima disso, recusa); `sanitizeText` remove `<>\"'&` e limita a 80 caracteres; nada do arquivo é executado; sem `eval`, sem `dangerouslySetInnerHTML` |
 | Navegador | CSP via `<meta>`; React escapa texto por padrão; sem script/fonte de terceiros em runtime (fontes auto-hospedadas); tiles Esri são só imagens (sem script) |
 | Dependências | Lockfile versionado; Dependabot (npm + Actions); `npm audit` no CI; Trivy (HIGH/CRITICAL) no CI; Semgrep (SAST) no CI; ESLint + typecheck no CI |
 | Segredos | Nenhum segredo existe no projeto (o mapa base não usa chave de API); Gitleaks com varredura de histórico completo no CI (bloqueante) |
-| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima |
+| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima; branch `main` protegida (status checks obrigatórios do CI — testes+build, Gitleaks, Trivy, Semgrep, CodeQL — sem exigência de PR; force-push e deleção bloqueados) |
 | Privacidade | Sem analytics, sem rastreador; o CSV do usuário nunca sai do navegador; requisições de tiles vão para a Esri (IP + viewport, como qualquer mapa) — documentado aqui |
 | Dados | Dados sintéticos documentados (semente determinística, mesmos dados em testes, CI e navegador); o CSV do usuário é rotulado como importado; a v2 (dados ao vivo) vai exigir conector explícito |
 | Acessibilidade | Todo 3D tem tabela alternativa; foco visível; `prefers-reduced-motion` respeitado; `lang="pt-BR"` |

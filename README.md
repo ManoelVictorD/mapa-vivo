@@ -1,4 +1,4 @@
-# mapa-vivo — Mapa 3D vivo de operações logísticas em tempo real
+# VivaLog (mapa-vivo) — Torre de controle logística 3D em tempo real
 
 [![CI](https://github.com/ManoelVictorD/mapa-vivo/actions/workflows/ci.yml/badge.svg)](https://github.com/ManoelVictorD/mapa-vivo/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/ManoelVictorD/mapa-vivo/actions/workflows/pages.yml/badge.svg)](https://github.com/ManoelVictorD/mapa-vivo/actions/workflows/pages.yml)
@@ -12,11 +12,17 @@ empilhadeiras como objetos clicáveis, com a simulação correndo ao vivo
 (um caminhão sai → a carga e o estoque atualizam na hora). Ao lado, o
 **mapa vivo** mostra cada entrega como um arco animado e a densidade como
 hexágonos 3D, com um controle de tempo para rebobinar o dia inteiro.
+A marca é **VivaLog** — nome fictício, criado para esta reconstrução.
 
-> **Inspiração:** o WareTrack, de [Valter Perez](https://www.linkedin.com/posts/valter-perez-50283b253_inteligenciaartificial-transformacaodigital-ugcPost-7531355722434080768-8ccu/) —
-> gestão logística em tempo real que parece um jogo de estratégia (React +
-> React Three Fiber, objetos 3D clicáveis, estoque e cargas atualizando ao
-> vivo). O mapa-vivo segue essa pegada: entender o estilo, não copiar.
+> **Inspiração de design:** o WareTrack — projeto privado de
+> [Enricho Alkalas](https://enrichoalkalas.my.id/portfolio/warehouse-3d),
+> divulgado por [Valter Perez](https://www.linkedin.com/posts/valter-perez-50283b253_inteligenciaartificial-transformacaodigital-ugcPost-7531355722434080768-8ccu/)
+> no LinkedIn. Não há código-fonte público do WareTrack para copiar: o
+> visual (tema claro pastel "clay", azul `#2f5bea`, HUD de vidro fosco) foi
+> reconstruído a partir do que é visível/documentado — o vídeo e o post do
+> LinkedIn e a página de portfólio do autor (arquitetura: tick 10 Hz com
+> FSMs, store única, geometria instanciada) — com nome fictício de empresa.
+> Os tokens exatos vivem em `src/lib/theme.ts` e são cobertos por testes.
 
 ## A dor (validada — 6 perguntas)
 
@@ -40,9 +46,16 @@ hexágonos 3D, com um controle de tempo para rebobinar o dia inteiro.
 - **Pátio 3D (React Three Fiber):** 4 CDs de BH/RMBH, 12 caminhões, docas e
   empilhadeiras — tudo clicável, com painel de status por objeto. A altura
   do armazém é o estoque. Caminhões saem, rodam, descarregam e voltam; a
-  cena e as cargas atualizam ao vivo.
+  cena e as cargas atualizam ao vivo. Visual "clay" claro: paredes brancas,
+  telhado azul, vias periwinkle, empilhadeiras amarelas, sombras suaves
+  (FOV 28, NeutralToneMapping 1.2 — como o WareTrack).
 - **Mapa vivo (deck.gl):** arcos animados origem → destino
-  (teal no prazo, vermelho atrasado) + hexbin 3D (a altura é o volume).
+  (azul na origem, âmbar no prazo, vermelho atrasado) + hexbin 3D (a altura é o volume),
+  sobre basemap claro Esri Light Gray Canvas (sem chave).
+- **HUD de vidro fosco:** topbar 66px (marca, visão, controle de tempo,
+  Live, saúde, dados), cartões de KPI, painel de detalhes (336px), tracker
+  de entrega (5 passos), painel de frota (caminhões/regiões/docas) e
+  controles do mapa — tudo sobre a cena em tela cheia.
 - **Controle de tempo:** reproduz, pausa, acelera (1×/4×/16×) e rebobina o
   dia (06:00–22:00). Rebobinar reconstrói o estado do zero — determinístico.
 - **KPIs por região:** prazo médio, atraso, custo, % no prazo — com status
@@ -80,8 +93,8 @@ Requisitos: Node 20+.
 
 ## Stack
 
-React 18 + TypeScript + Vite · React Three Fiber + drei + Three.js ·
-deck.gl (TileLayer com base Esri Dark Gray Canvas, sem chave) · Apache ECharts ·
+React 19 + TypeScript + Vite · React Three Fiber + drei + Three.js ·
+deck.gl (TileLayer com base Esri Light Gray Canvas, sem chave) · Apache ECharts ·
 Vitest · GitHub Pages (deploy estático, custo zero).
 
 ## Testes
@@ -92,7 +105,9 @@ npm test
 
 Testes versionados em `tests/`: simulação em tempo real (saída → estoque,
 chegada → contadores, determinismo do replay), KPIs por região, hexbin,
-tempo, importação de CSV e integridade dos dados sintéticos.
+tempo, importação de CSV, integridade dos dados sintéticos e o tema
+VivaLog/WareTrack (`theme.test.ts` — hex exatos da paleta, tokens de UI e
+cores de status).
 
 ## Segurança
 
