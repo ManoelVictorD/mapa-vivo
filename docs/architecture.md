@@ -30,7 +30,7 @@
    - A cena 3D usa Three.js/WebGL; o mapa usa deck.gl/WebGL; os painéis,
      ECharts/Canvas. Renderização por volume: SVG não é usado para dado
      denso; o volume aqui é pequeno e WebGL sobra.
-   - O mapa base (CARTO) exige rede; sem ela, a vista "Pátio 3D" funciona
+   - O mapa base (Esri Dark Gray Canvas) exige rede; sem ela, a vista "Pátio 3D" funciona
      offline. O app não tem backend: custo zero, deploy estático.
 
 ## Decisões

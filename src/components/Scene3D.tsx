@@ -55,12 +55,12 @@ function WarehouseMesh({
         }}
       >
         <boxGeometry args={[7, height, 5]} />
-        <meshStandardMaterial color={selected ? '#00D4B8' : '#12395e'} emissive={selected ? '#00D4B8' : '#000000'} emissiveIntensity={selected ? 0.35 : 0} />
+        <meshStandardMaterial color={selected ? '#00D4B8' : '#1b5b8f'} emissive={selected ? '#00D4B8' : '#000000'} emissiveIntensity={selected ? 0.35 : 0} />
       </mesh>
       {/* Telhado / docas */}
       <mesh position={[0, height + 0.15, 0]}>
         <boxGeometry args={[7.4, 0.3, 5.4]} />
-        <meshStandardMaterial color="#0e2a44" />
+        <meshStandardMaterial color="#16405f" />
       </mesh>
       {Array.from({ length: w.docks }, (_, d) => (
         <mesh key={d} position={[-3 + d * 2, 0.25, 3.1]}>
@@ -186,13 +186,13 @@ export default function Scene3D({
       aria-label="Cena 3D da operação logística: armazéns, caminhões, docas e empilhadeiras clicáveis"
       role="img"
     >
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[20, 30, 10]} intensity={1.1} />
+      <ambientLight intensity={1.0} />
+      <directionalLight position={[20, 30, 10]} intensity={1.3} />
       <color attach="background" args={['#0A1628']} />
       {/* Chão da operação */}
       <mesh position={[0, -0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[90, 90]} />
-        <meshStandardMaterial color="#0c1d33" />
+        <meshStandardMaterial color="#10263f" />
       </mesh>
       {/* Vias entre os CDs */}
       <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>

@@ -1,5 +1,9 @@
 // Mapa vivo: deck.gl (TileLayer de base + ArcLayer + HexagonLayer).
-// Base CARTO dark-matter via tiles públicos (sem chave, sem MapLibre).
+// Base Esri Dark Gray Canvas via tiles públicos (sem chave, sem MapLibre).
+// A CARTO passou a exigir API key no basemaps.cartocdn.com (ago/set 2026) e
+// sem chave os tiles voltam só com a marca d'água "API KEY REQUIRED".
+// Esri Canvas é gratuito, sem chave, tema escuro — e a ordem dos
+// placeholders é {z}/{y}/{x} (y antes de x), diferente do padrão {z}/{x}/{y}.
 // Cada entrega é um arco animado origem -> destino; a densidade vira
 // hexágonos 3D cuja altura é o volume.
 import { useMemo, useState } from 'react';
@@ -9,7 +13,7 @@ import type { PickingInfo } from '@deck.gl/core';
 import { TileLayer } from '@deck.gl/geo-layers';
 import type { TileLayerProps } from '@deck.gl/geo-layers';
 import { WAREHOUSES, warehouseById } from '../lib/data';
-import { aggregateHexbin } from '../lib/hexbin';
+import { aggregateHexbin, HEXBIN_ELEVATION_SCALE } from '../lib/hexbin';
 import type { Delivery, HexCell } from '../lib/types';
 
 /** Dado de um arco (uma entrega) no ArcLayer. */
@@ -34,6 +38,18 @@ export default function MapView({
   timeMin: number;
 }) {
   const [hover, setHover] = useState<string | null>(null);
+
+  // Renderiza um tile de imagem (base ou rótulos) no retângulo do tile.
+  // Compartilhado pelos dois TileLayers (Esri Base + Esri Reference).
+  const renderTileSubLayers = (props: RenderSubLayersProps) => {
+    const { boundingBox } = props.tile;
+    return new BitmapLayer({
+      ...props,
+      data: undefined,
+      image: props.data,
+      bounds: [boundingBox[0][0], boundingBox[0][1], boundingBox[1][0], boundingBox[1][1]],
+    });
+  };
 
   const arcs = useMemo(
     (): ArcDatum[] =>
@@ -60,19 +76,21 @@ export default function MapView({
   const layers = [
     new TileLayer({
       id: 'base',
-      data: 'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+      // Esri Dark Gray Canvas — gratuito, sem chave. Ordem Esri: {z}/{y}/{x}.
+      data: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
       minZoom: 0,
       maxZoom: 19,
       tileSize: 256,
-      renderSubLayers: (props: RenderSubLayersProps) => {
-        const { boundingBox } = props.tile;
-        return new BitmapLayer({
-          ...props,
-          data: undefined,
-          image: props.data,
-          bounds: [boundingBox[0][0], boundingBox[0][1], boundingBox[1][0], boundingBox[1][1]],
-        });
-      },
+      renderSubLayers: renderTileSubLayers,
+    }),
+    new TileLayer({
+      id: 'labels',
+      // Rótulos do Esri Dark Gray Canvas (PNG com transparência, sobre a base).
+      data: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+      minZoom: 0,
+      maxZoom: 19,
+      tileSize: 256,
+      renderSubLayers: renderTileSubLayers,
     }),
     new HexagonLayer({
       id: 'hexbin',
@@ -80,7 +98,7 @@ export default function MapView({
       getPosition: (c) => [c.lng, c.lat],
       getElevationWeight: (c) => c.volume,
       getColorWeight: (c) => c.delayed,
-      elevationScale: 60,
+      elevationScale: HEXBIN_ELEVATION_SCALE,
       radius: 2200,
       extruded: true,
       coverage: 0.9,
@@ -124,7 +142,7 @@ export default function MapView({
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <DeckGL
-        initialViewState={{ longitude: -43.95, latitude: -19.9, zoom: 10.5, pitch: 50, bearing: 0 }}
+        initialViewState={{ longitude: -43.95, latitude: -19.9, zoom: 10, pitch: 45, bearing: 0 }}
         controller
         layers={layers}
         getTooltip={(info: PickingInfo) => {
@@ -166,6 +184,18 @@ export default function MapView({
           <div key={w.id}>◆ {w.shortName}</div>
         ))}
         <div style={{ marginTop: 4 }}>— arco teal: no prazo · arco vermelho: atrasado</div>
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          right: 12,
+          bottom: 12,
+          fontSize: 10,
+          color: '#5b7a99',
+          pointerEvents: 'none',
+        }}
+      >
+        Mapa base © Esri · HERE · Garmin · FAO · NOAA · USGS
       </div>
     </div>
   );

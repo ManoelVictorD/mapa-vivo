@@ -6,6 +6,15 @@ import type { Delivery, HexCell } from './types';
 /** Tamanho aproximado da célula em graus (~2,2 km em BH). */
 export const HEX_SIZE_DEG = 0.02;
 
+/**
+ * Escala de elevação das colunas 3D (HexagonLayer): altura = volume × escala.
+ * O volume realista de uma célula é ~300–800 unidades; com escala 8 a coluna
+ * máxima fica em ~2.400–6.400 m (~1–3× o raio de 2.200 m) — proporcional.
+ * A escala 60 anterior gerava colunas de 18.000–48.000 m (10–20× o raio),
+ * cortadas no topo da tela. Manter sincronizado com o MapView.tsx.
+ */
+export const HEXBIN_ELEVATION_SCALE = 8;
+
 /** Chave axial de uma célula hexagonal (pointy-top, coordenadas axiais). */
 export function hexKey(lat: number, lng: number, size = HEX_SIZE_DEG): string {
   // Grade simples e estável: arredonda lat/lng para a malha.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateDeliveries } from '../src/lib/data';
-import { aggregateHexbin, hexKey } from '../src/lib/hexbin';
+import { aggregateHexbin, HEXBIN_ELEVATION_SCALE, hexKey } from '../src/lib/hexbin';
 import { clockToMinutes, dayProgress, formatDuration, minutesToClock } from '../src/lib/time';
 
 describe('hexbin 3D', () => {
@@ -27,6 +27,15 @@ describe('hexbin 3D', () => {
       expect(c.volume).toBeGreaterThan(0);
       expect(c.count).toBeGreaterThan(0);
     }
+  });
+
+  it('a coluna 3D mais alta cabe na tela (regressão: elevationScale 60 estourava)', () => {
+    // Altura da coluna = volume × escala. Com o volume real do dia (todas as
+    // 96 entregas partidas) a coluna máxima tem que ficar abaixo de 8.000 m —
+    // ~3× o raio do hexágono (2.200 m) — para não ser cortada no topo da tela.
+    const cells = aggregateHexbin(deliveries, 22 * 60);
+    const maxVolume = Math.max(...cells.map((c) => c.volume));
+    expect(maxVolume * HEXBIN_ELEVATION_SCALE).toBeLessThan(8000);
   });
 });
 

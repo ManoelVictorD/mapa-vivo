@@ -81,7 +81,7 @@ Requisitos: Node 20+.
 ## Stack
 
 React 18 + TypeScript + Vite · React Three Fiber + drei + Three.js ·
-deck.gl (TileLayer com base CARTO dark-matter, sem chave) · Apache ECharts ·
+deck.gl (TileLayer com base Esri Dark Gray Canvas, sem chave) · Apache ECharts ·
 Vitest · GitHub Pages (deploy estático, custo zero).
 
 ## Testes

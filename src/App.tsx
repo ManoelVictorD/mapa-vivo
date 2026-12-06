@@ -247,7 +247,7 @@ export default function App() {
             Mapa-vivo v1 — dados sintéticos e documentados (nenhum dado real de empresa).
             Inspiração de design e dinâmica: WareTrack, de Valter Perez — sistema de gestão
             logística em tempo real estilo jogo de estratégia (React + React Three Fiber).
-            Mapa base: CARTO dark-matter via deck.gl TileLayer (dados © OpenStreetMap, © CARTO).
+            Mapa base: Esri Dark Gray Canvas via deck.gl TileLayer (© Esri · HERE · Garmin · FAO · NOAA · USGS).
           </p>
           <p>Armazéns: {WAREHOUSES.map((w) => w.name).join(' · ')}</p>
         </footer>
