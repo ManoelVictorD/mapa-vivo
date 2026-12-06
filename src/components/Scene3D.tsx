@@ -55,12 +55,12 @@ function WarehouseMesh({
         }}
       >
         <boxGeometry args={[7, height, 5]} />
-        <meshStandardMaterial color={selected ? '#00D4B8' : '#1b5b8f'} emissive={selected ? '#00D4B8' : '#000000'} emissiveIntensity={selected ? 0.35 : 0} />
+        <meshStandardMaterial color={selected ? '#00D4B8' : '#5a9bd4'} emissive={selected ? '#00D4B8' : '#000000'} emissiveIntensity={selected ? 0.35 : 0} />
       </mesh>
       {/* Telhado / docas */}
       <mesh position={[0, height + 0.15, 0]}>
         <boxGeometry args={[7.4, 0.3, 5.4]} />
-        <meshStandardMaterial color="#16405f" />
+        <meshStandardMaterial color="#8fb8dd" />
       </mesh>
       {Array.from({ length: w.docks }, (_, d) => (
         <mesh key={d} position={[-3 + d * 2, 0.25, 3.1]}>
@@ -71,7 +71,7 @@ function WarehouseMesh({
       {/* Pátio */}
       <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[12, 11]} />
-        <meshStandardMaterial color="#0d2138" />
+        <meshStandardMaterial color="#33597f" />
       </mesh>
     </group>
   );
@@ -165,7 +165,7 @@ function ForkliftMesh({
       </mesh>
       <mesh position={[0, 0.9, 0.2]}>
         <boxGeometry args={[0.8, 0.8, 0.9]} />
-        <meshStandardMaterial color="#12395e" />
+        <meshStandardMaterial color="#4a7ba6" />
       </mesh>
     </group>
   );
@@ -186,18 +186,22 @@ export default function Scene3D({
       aria-label="Cena 3D da operação logística: armazéns, caminhões, docas e empilhadeiras clicáveis"
       role="img"
     >
-      <ambientLight intensity={1.0} />
-      <directionalLight position={[20, 30, 10]} intensity={1.3} />
+      {/* Contraste agressivo (2026-12-06): o clareamento anterior foi insuficiente — a cena continuava ilegível no site ao vivo. Cores 2–3× mais claras + luzes fortes; o fundo #0A1628 foi mantido para preservar a identidade escura. */}
+      <ambientLight intensity={2.0} />
+      <hemisphereLight args={['#cfe4ff', '#3a5a78', 1.0]} />
+      <directionalLight position={[20, 30, 10]} intensity={2.5} />
+      {/* Luz de preenchimento do lado oposto — as faces voltadas para a câmera não podem ficar na sombra. */}
+      <directionalLight position={[-25, 20, -15]} intensity={1.0} />
       <color attach="background" args={['#0A1628']} />
       {/* Chão da operação */}
       <mesh position={[0, -0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[90, 90]} />
-        <meshStandardMaterial color="#10263f" />
+        <meshStandardMaterial color="#2c4f74" />
       </mesh>
       {/* Vias entre os CDs */}
       <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[70, 2]} />
-        <meshStandardMaterial color="#132c47" />
+        <meshStandardMaterial color="#2a5278" />
       </mesh>
       {WAREHOUSES.map((w) => (
         <WarehouseMesh
