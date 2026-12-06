@@ -89,19 +89,9 @@ superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
    fix deck.gl 9.0.6 — DoS por ZIP malformado, fora do fluxo do app);
    minimatch 9.0.9 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, fix via
    typescript-eslint — dev-only). Revisar a cada bump do Dependabot.
-9. **Vulnerabilidades HIGH/CRÍTICA restantes no `npm audit` (conhecidas,
-   NÃO corrigidas — aguardam decisão do mantenedor).** O passo de audit
-   do CI é informativo (`continue-on-error`) por isso — o relatório
-   completo é impresso a cada run, nada é escondido:
+9. **Vulnerabilidades HIGH/CRÍTICA — CORRIGIDAS em 06/12/2026 (major bump).** O passo de audit do CI é informativo (`continue-on-error`) por isso — o relatório completo é impresso a cada run, nada é escondido:
    - vite 5.4.21 HIGH GHSA-587h-7wmj-h5pm (launch-editor, bypass de
-     `fs.existsSync`). Fix: vite 6.4.4+ (major — exige também
-     @vitejs/plugin-react 5.x). Risco atual: o launch-editor só é usado
-     pelo dev server do vite (nunca em produção, nunca no bundle).
+     `fs.existsSync`). **CORRIGIDO:** vite 6.4.6 (commit d9219a0, CI run 47650394136 verde).
    - vitest 2.1.9 CRÍTICO GHSA-5xrq-8626-4rwp (leitura/execução arbitrária
-     via Vitest UI server). Fix: vitest 3.2.6+ (major; Dependabot já
-     abriu PR para 5.1.2). Risco atual: o servidor de UI só existe quando
-     se roda `vitest --ui` — o CI roda `vitest run`, sem UI; nunca
-     exposto à rede.
-   Correção = major bump da toolchain (vite 5→6, vitest 2→3), com
-   validação de build/testes + checagem visual do mapa — decisão do
-   mantenedor, não aplicada unilateralmente nesta remediação.
+     via Vitest UI server). **CORRIGIDO:** vitest 3.2.7 (commit d9219a0, CI run 47650394136 verde).
+   Também atualizado: @vitejs/plugin-react 4.7.0 → 5.2.0; esbuild 0.21.5 → 0.25.12 (via vite 6); tinypool 2.2.0 (override mantido). Nenhuma mudança de código ou config foi necessária; build, lint, typecheck e 35/35 testes passam. `npm audit --audit-level=high` no CI: exit 0 (zero high/critical). O PR do Dependabot para vitest 5.1.2 (versão errada) não foi usado.
