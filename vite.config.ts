@@ -5,8 +5,4 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/mapa-vivo/',
   plugins: [react()],
-  test: {
-    environment: 'node',
-    include: ['tests/**/*.test.ts'],
-  },
 });
