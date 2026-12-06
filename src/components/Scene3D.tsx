@@ -198,10 +198,10 @@ export default function Scene3D({
         <planeGeometry args={[90, 90]} />
         <meshStandardMaterial color="#2c4f74" />
       </mesh>
-      {/* Vias entre os CDs */}
+      {/* Vias entre os CDs — azul-acinzentado claro para contrastar com o piso (#2c4f74); a via antiga (#2a5278) era praticamente indistinguível do piso no site ao vivo. */}
       <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[70, 2]} />
-        <meshStandardMaterial color="#2a5278" />
+        <meshStandardMaterial color="#7ba7c9" />
       </mesh>
       {WAREHOUSES.map((w) => (
         <WarehouseMesh
