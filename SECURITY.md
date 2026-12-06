@@ -25,12 +25,13 @@ e você será creditado (se quiser).
 - **Dependências monitoradas.** Dependabot semanal (npm + GitHub Actions) e
   CI com Gitleaks sobre o histórico completo.
 - **Sem rastreamento.** Nenhum analytics, nenhum cookie, nenhuma chamada a
-  serviço de terceiros além do mapa base (CARTO, sem chave).
+  serviço de terceiros além do mapa base Esri Light Gray Canvas
+  (`server.arcgisonline.com`, tiles públicos, sem autenticação).
 
 ## O que este projeto NÃO é
 
 - Não é um sistema de gestão real: não integra ERP, TMS ou rastreador GPS.
   A simulação é um modelo de demonstração com dados sintéticos.
-- O mapa base CARTO dark-matter é carregado de `basemaps.cartocdn.com`
-  (tiles públicos, sem autenticação). Sem rede, a vista "Mapa vivo" não
-  carrega o fundo — a vista "Pátio 3D" funciona offline.
+- O mapa base Esri Light Gray Canvas é carregado de
+  `server.arcgisonline.com` (tiles públicos, sem autenticação). Sem rede, a
+  vista "Mapa vivo" não carrega o fundo — a vista "Pátio 3D" funciona offline.

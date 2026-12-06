@@ -4,6 +4,7 @@
     "@deck.gl/geo-layers": "^9.4.2",
     "@deck.gl/layers": "^9.0.35",
     "@deck.gl/mapbox": "^9.0.35",
+    "@fontsource/inter": "^5.2.5",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "deck.gl": "^9.0.35",
