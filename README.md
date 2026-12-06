@@ -106,6 +106,19 @@ Ver [`docs/architecture.md`](docs/architecture.md) — método em 4 passos,
 decisões, trade-offs e roadmap (v2: dados ao vivo, alertas, rotas reais,
 multi-dia, exportação, WebXR).
 
+## Próximos passos / Roadmap
+
+A v1 é a versão recomendada; as expansões abaixo já estão definidas e documentadas (sem promessa de prazo):
+
+- **v2 — dados ao vivo** — conector para planilha/Google Sheets e webhook de rastreador GPS (posição real dos caminhões em vez de simulação).
+- **v2 — alertas** — regras de alerta (região crítica, CD sobrecarregado) com notificação no navegador e registro de eventos.
+- **v2 — rotas reais** — roteamento por vias (OSRM/Valhalla) em vez de interpolação reta entre origem e destino.
+- **v2 — multi-dia** — comparar dias (ontem vs. hoje) e tendência semanal.
+- **v2 — exportação** — exportar o relatório do dia (PDF/CSV) e o recorte por região.
+- **v2 — WebXR** — entrar na cena 3D com headset.
+
+Detalhes em [`docs/architecture.md`](docs/architecture.md).
+
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).

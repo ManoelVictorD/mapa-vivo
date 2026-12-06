@@ -1,0 +1,60 @@
+# Modelo de ameaça — mapa-vivo
+
+> Método: ativos → atacantes → controles. Revisar a cada mudança de escopo.
+
+## Ativos (o que precisa de proteção)
+
+| Ativo | Valor | Onde vive |
+|---|---|---|
+| CSV do usuário (entregas, origens, destinos, cargas) | Alto — são dados operacionais da empresa dele | Só no navegador (memória); nunca sai do aparelho |
+| Integridade da simulação (estado em `t`, KPIs por região, hexbin) | Alto — estado errado mostra a operação errada | `src/lib/simulation.ts`, `kpis.ts`, `hexbin.ts` (funções puras, testadas) |
+| Código e pipeline (repo, CI, Pages) | Médio — adulteração no deploy atinge todos os visitantes | GitHub (repo, Actions, Pages) |
+| Disponibilidade da vista de mapa | Médio — o mapa base (CARTO) exige rede; sem ela, só o pátio 3D funciona | Tiles públicos CARTO dark-matter (sem chave) |
+
+## O que NÃO existe aqui (e por quê isso é um controle)
+
+Não há servidor, conta, login, senha, pagamento, nem persistência em nuvem.
+Não há segredo no código, no log ou no histórico. O CSV do usuário nunca é
+enviado a lugar nenhum. Essa ausência é deliberada: a maior parte das
+superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
+
+## Atacantes e cenários
+
+| Atacante / cenário | Como atacaria | Probabilidade | Impacto |
+|---|---|---|---|
+| CSV malicioso (importação) | Arquivo CSV com linhas gigantes, campos com HTML/script, ou 100 mil linhas para travar o navegador | Média (é a principal entrada de dados) | Médio–alto (XSS local ou negação de uso) |
+| XSS via conteúdo do CSV | Texto do CSV renderizado como HTML sem escapar | Baixa (React escapa por padrão; `sanitizeText` remove `<>\"'&`) | Alto |
+| Simulação confundida com operação real (não é ataque) | Tratar os dados sintéticos (96 entregas, semente fixa) como se fossem a operação real da empresa | Média | Alto (decisão baseada em dado fictício) |
+| Dependência comprometida (supply chain) | Código malicioso num pacote npm (deck.gl, three, echarts são pacotes grandes) | Baixa–média | Alto |
+| Tiles CARTO (terceiro) | Indisponibilidade do serviço ou tile malicioso (o mapa base vem de `basemaps.cartocdn.com`) | Baixa | Médio (mapa sem base; o pátio 3D continua) |
+| Adulteração do deploy (Pages/Actions) | Commit malicioso ou Action comprometida | Baixa | Alto |
+| Perda do CSV importado | Recarregar a página apaga o CSV (só vive em memória) | Alta | Baixo (o arquivo original continua com o usuário) |
+
+## Controles
+
+| Camada | Controle |
+|---|---|
+| Cálculo | Estado é função pura e determinística das entregas (`stateAtTime`); 35 testes automatizados, incluindo o CSV de exemplo e a integridade dos dados sintéticos |
+| Entrada | Parser de CSV validado e limitado (máx. 5.000 linhas; acima disso, recusa); `sanitizeText` remove `<>\"'&` e limita a 80 caracteres; nada do arquivo é executado; sem `eval`, sem `dangerouslySetInnerHTML` |
+| Navegador | CSP via `<meta>`; React escapa texto por padrão; sem script/fonte de terceiros em runtime (fontes auto-hospedadas); tiles CARTO são só imagens (sem script) |
+| Dependências | Lockfile versionado; Dependabot (npm + Actions); `npm audit` no CI; Trivy (HIGH/CRITICAL) no CI; Semgrep (SAST) no CI; ESLint + typecheck no CI |
+| Segredos | Nenhum segredo existe no projeto (o mapa base não usa chave de API); Gitleaks com varredura de histórico completo no CI (bloqueante) |
+| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima |
+| Privacidade | Sem analytics, sem rastreador; o CSV do usuário nunca sai do navegador; requisições de tiles vão para a CARTO (IP + viewport, como qualquer mapa) — documentado aqui |
+| Dados | Dados sintéticos documentados (semente determinística, mesmos dados em testes, CI e navegador); o CSV do usuário é rotulado como importado; a v2 (dados ao vivo) vai exigir conector explícito |
+| Acessibilidade | Todo 3D tem tabela alternativa; foco visível; `prefers-reduced-motion` respeitado; `lang="pt-BR"` |
+
+## Riscos aceitos (registrados, não ignorados)
+
+1. **O mapa base depende da CARTO.** Sem rede, a vista de mapa fica sem
+   base (o pátio 3D continua). Mitigação: vista "Pátio 3D" funciona offline;
+   correção: cache de tiles ou base vetorial própria (fora do roadmap v2).
+2. **Requisições de tiles expõem IP e viewport à CARTO.** É o custo de usar
+   tiles públicos gratuitos. Mitigação: documentado aqui e no README;
+   correção: hospedar os próprios tiles (fora do escopo).
+3. **Dados sintéticos podem ser confundidos com reais.** Mitigação: os dados
+   são documentados como sintéticos no README e na arquitetura; a v2
+   (dados ao vivo) deixa explícito o que é simulado e o que é real.
+4. **Trivy/Semgrep só cobrem vulnerabilidades conhecidas.** Zero-day em
+   dependência não é detectado. Mitigação: Dependabot contínuo; deck.gl e
+   three são dependências grandes e auditadas pela comunidade.

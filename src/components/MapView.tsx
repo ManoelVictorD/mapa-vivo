@@ -5,10 +5,26 @@
 import { useMemo, useState } from 'react';
 import DeckGL from 'deck.gl';
 import { ArcLayer, BitmapLayer, HexagonLayer } from 'deck.gl';
+import type { PickingInfo } from '@deck.gl/core';
 import { TileLayer } from '@deck.gl/geo-layers';
+import type { TileLayerProps } from '@deck.gl/geo-layers';
 import { WAREHOUSES, warehouseById } from '../lib/data';
 import { aggregateHexbin } from '../lib/hexbin';
-import type { Delivery } from '../lib/types';
+import type { Delivery, HexCell } from '../lib/types';
+
+/** Dado de um arco (uma entrega) no ArcLayer. */
+interface ArcDatum {
+  id: string;
+  source: [number, number];
+  target: [number, number];
+  delayed: boolean;
+  load: number;
+}
+
+/** Props que o TileLayer entrega ao renderSubLayers. */
+type RenderSubLayersProps = Parameters<
+  NonNullable<TileLayerProps<string>['renderSubLayers']>
+>[0];
 
 export default function MapView({
   deliveries,
@@ -20,7 +36,7 @@ export default function MapView({
   const [hover, setHover] = useState<string | null>(null);
 
   const arcs = useMemo(
-    () =>
+    (): ArcDatum[] =>
       deliveries
         .filter((d) => d.departPlanned <= timeMin)
         .map((d) => {
@@ -48,9 +64,10 @@ export default function MapView({
       minZoom: 0,
       maxZoom: 19,
       tileSize: 256,
-      renderSubLayers: (props: any) => {
+      renderSubLayers: (props: RenderSubLayersProps) => {
         const { boundingBox } = props.tile;
-        return new BitmapLayer(props, {
+        return new BitmapLayer({
+          ...props,
           data: undefined,
           image: props.data,
           bounds: [boundingBox[0][0], boundingBox[0][1], boundingBox[1][0], boundingBox[1][1]],
@@ -77,7 +94,7 @@ export default function MapView({
         [200, 40, 40],
       ],
       pickable: true,
-      onHover: (info: any): boolean => {
+      onHover: (info: PickingInfo<HexCell>): boolean => {
         if (info.object) {
           setHover(
             `${info.object.count} entregas · ${info.object.volume} unidades · ${info.object.delayed} atrasadas`,
@@ -96,7 +113,7 @@ export default function MapView({
       getWidth: (d) => Math.min(6, 1 + d.load / 30),
       getHeight: 0.4,
       pickable: true,
-      onHover: (info: any): boolean => {
+      onHover: (info: PickingInfo<ArcDatum>): boolean => {
         if (info.object) setHover(`Entrega ${info.object.id} · ${info.object.load} unidades`);
         else setHover(null);
         return true;
@@ -110,9 +127,10 @@ export default function MapView({
         initialViewState={{ longitude: -43.95, latitude: -19.9, zoom: 10.5, pitch: 50, bearing: 0 }}
         controller
         layers={layers}
-        getTooltip={({ object }: any) =>
-          object && object.id ? `Entrega ${object.id}` : null
-        }
+        getTooltip={(info: PickingInfo) => {
+          const obj = info.object as { id?: unknown } | null | undefined;
+          return obj && typeof obj.id === 'string' ? `Entrega ${obj.id}` : null;
+        }}
       />
       <div
         style={{
