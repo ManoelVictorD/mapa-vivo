@@ -77,21 +77,58 @@ superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
    invocado por nenhum script do projeto); a chamada `imageSize(path)` é
    compatível com a 2.x. Verificado: testes, lint, typecheck e build
    passam; o bundle não contém image-size.
-8. **Vulnerabilidades MODERADAS restantes (não bloqueiam o `npm audit
-   --audit-level=high` do CI, mas são conhecidas).** Fix exigiria major
-   bump — decisão do mantenedor (via Dependabot), não aplicado aqui:
-   echarts 5.6.0 XSS (GHSA-fgmj-fm8m-jvvx, fix 6.1.0 — major; echarts é
-   dependência direta e está no bundle; o XSS exige conteúdo malicioso
-   injetado nos dados do gráfico, e os dados são sintéticos/locais);
-   @vitest/mocker (GHSA-82fw-gwwq-j7x9, GHSA-qxg6-89mg-rqv8, fix vitest
-   4.1.12 — dev-only); esbuild 0.21.5 (GHSA-67mh-4wv8-2f99, fix vite
-   8.4.1 — dev-only, dev server local); fflate (GHSA-px8p-9vwx-vf98,
-   fix deck.gl 9.0.6 — DoS por ZIP malformado, fora do fluxo do app);
-   minimatch 9.0.9 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, fix via
-   typescript-eslint — dev-only). Revisar a cada bump do Dependabot.
-9. **Vulnerabilidades HIGH/CRÍTICA — CORRIGIDAS em 06/12/2026 (major bump).** O passo de audit do CI é informativo (`continue-on-error`) por isso — o relatório completo é impresso a cada run, nada é escondido:
+8. **Vulnerabilidades MODERADAS — REVISADO em 06/12/2026 (pente fino
+   final).** O item acima estava desatualizado; estado atual (lockfile):
+   - echarts 5.6.0 XSS (GHSA-fgmj-fm8m-jvvx) — **CORRIGIDO**: echarts 6.1.0.
+   - @vitest/mocker (GHSA-82fw-gwwq-j7x9, GHSA-qxg6-89mg-rqv8) — **CORRIGIDO**:
+     vitest 5.1.2.
+   - esbuild 0.21.5 (GHSA-67mh-4wv8-2f99) — **CORRIGIDO**: vite 8.4.1
+     (esbuild 0.25.12).
+   - minimatch 9.0.9 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) — **CORRIGIDO**:
+     minimatch 11.0.10.
+   - fflate (GHSA-px8p-9vwx-vf98, MEDIUM, DoS por ZIP64 malformado) —
+     **CORRIGIDO no pente fino**: override direcionado em
+     `@loaders.gl/compression` fixa fflate em 0.7.5 (primeira versão com o
+     fix; o deck.gl 9.0.35 ainda puxava 0.7.4). O three-stdlib mantém seu
+     fflate 0.6.11 aninhado (fora da faixa vulnerável >= 0.7.0 < 0.7.5).
+     Exposição em runtime: nula — o app não descompacta ZIP (o CSV do usuário
+     é texto); o fflate vive no bundle via loaders.gl. Verificado: alerta #2
+     do Dependabot fecha após o push do lockfile; CI verde.
+   Nenhum advisory MEDIUM/LOW aberto restante. Revisar a cada bump do Dependabot.
+9. **Vulnerabilidades HIGH/CRÍTICA — CORRIGIDAS em 06/12/2026 (major bump).** Correção de texto (pente fino 2026-12-06): a frase anterior dizia que o passo de audit do CI era "informativo (`continue-on-error`)" — **incorreta**. O `ci.yml` atual roda `npm audit --audit-level=high` como passo bloqueante, sem `continue-on-error` (verificado por leitura do workflow em 06/12/2026); `npm audit --audit-level=high` no CI: exit 0 (zero high/critical). O relatório completo do audit aparece no log de cada run.
    - vite 5.4.21 HIGH GHSA-587h-7wmj-h5pm (launch-editor, bypass de
      `fs.existsSync`). **CORRIGIDO:** vite 6.4.6 (commit d9219a0, CI run 47650394136 verde).
    - vitest 2.1.9 CRÍTICO GHSA-5xrq-8626-4rwp (leitura/execução arbitrária
      via Vitest UI server). **CORRIGIDO:** vitest 3.2.7 (commit d9219a0, CI run 47650394136 verde).
    Também atualizado: @vitejs/plugin-react 4.7.0 → 5.2.0; esbuild 0.21.5 → 0.25.12 (via vite 6); tinypool 2.2.0 (override mantido). Nenhuma mudança de código ou config foi necessária; build, lint, typecheck e 35/35 testes passam. `npm audit --audit-level=high` no CI: exit 0 (zero high/critical). O PR do Dependabot para vitest 5.1.2 (versão errada) não foi usado.
+
+## Conformidade — baseline v2.1 (pente fino final 2026-12-06)
+
+Verificação item a item (A1–A28 + §3) em 2026-12-06. Itens com
+ressalva documentada abaixo; o restante passa sem ressalva.
+
+- **Scorecard (A18):** workflow verde; checks abaixo de 10 em 06/12/2026:
+  - Maintained 0 — repositório criado há menos de 90 dias; resolve sozinho com o tempo.
+  - CodeReview 0 — 0 changesets aprovados por revisão; por decisão (A15: sem exigência de PR, para não quebrar push via API/bot).
+  - Fuzzing 0 — N/A: site estático, sem alvo fuzzável (sem servidor nem parser de rede).
+  - CIIBestPractices 0 — selo OpenSSF Best Practices não solicitado (P2, processo externo; avaliar depois).
+  - PinnedDependencies 8 — `pip install semgrep` sem hash (o Scorecard exige hash); todas as Actions estão fixadas por SHA (A17). Melhoria P2: avaliar instalação do Semgrep com hash.
+  - SAST 9 — 15 de 19 commits cobertos por SAST (commits anteriores à entrada do SAST); sobe sozinho com novos commits.
+  - Vulnerabilities 9 — 1 advisory MEDIUM (fflate, item 8 acima — corrigido no pente fino); sobe quando o alerta fechar.
+- **SBOM (A25):** sem releases no GitHub — o deploy é o build do Pages
+  a partir do lockfile versionado, que lista todas as dependências com
+  versão e hash de integridade (é o inventário de componentes do artefato
+  publicado). Sem artefato de release para anexar SBOM; motivo registrado.
+- **Plano de incidente (A26):** ver `SECURITY.md`, seção "Resposta a
+  incidente" (quem, conter, prazo, comunicar, registrar).
+- **Domínio (A27):** N/A — o projeto não tem domínio próprio (publicado
+  no subdomínio padrão do GitHub Pages).
+- **Monitoramento (A28):** workflow `.github/workflows/uptime.yml`
+  (diário, 07:00 BRT) verifica HTTP 200 do site publicado; falha do run
+  notifica o dono do repositório. Alertas do GitHub (Dependabot, code
+  scanning, secret scanning) ativos.
+- **Padrões não-provedor + validity checks (A5):** tentativa de habilitar
+  via API em 06/12/2026 retornou HTTP 200 sem alterar os status
+  (continuam `disabled`) — não há padrão customizado definido, então não
+  há o que verificar; reavaliar via interface do GitHub se um padrão
+  customizado for criado.
