@@ -15,7 +15,7 @@
   },
   "description": "Mapa 3D vivo de operações logísticas em tempo real — entregas, rotas, centros de distribuição e cargas atualizando no navegador.",
   "devDependencies": {
-    "@eslint/js": "^9.39.2",
+    "@eslint/js": "^10.0.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.169.0",
