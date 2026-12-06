@@ -27,17 +27,17 @@ export default function KpiPanel({
     );
     chart.setOption({
       backgroundColor: 'transparent',
-      textStyle: { color: '#c8d8e8', fontFamily: 'Inter, sans-serif' },
+      textStyle: { color: '#5d6579', fontFamily: 'Inter, sans-serif' },
       tooltip: { trigger: 'axis' },
       grid: { left: 36, right: 12, top: 28, bottom: 28 },
-      title: { text: 'Entregas por hora', left: 0, textStyle: { color: '#e8f1f8', fontSize: 14 } },
-      xAxis: { type: 'category', data: hours.map((h) => `${h}h`), axisLine: { lineStyle: { color: '#1e3a56' } } },
-      yAxis: { type: 'value', axisLine: { show: false }, splitLine: { lineStyle: { color: '#132c47' } } },
+      title: { text: 'Entregas por hora', left: 0, textStyle: { color: '#151a2d', fontSize: 14 } },
+      xAxis: { type: 'category', data: hours.map((h) => `${h}h`), axisLine: { lineStyle: { color: '#dfe4f1' } } },
+      yAxis: { type: 'value', axisLine: { show: false }, splitLine: { lineStyle: { color: '#edf0f6' } } },
       series: [
         {
           type: 'bar',
           data: counts,
-          itemStyle: { color: '#00D4B8', borderRadius: [4, 4, 0, 0] },
+          itemStyle: { color: '#2f5bea', borderRadius: [4, 4, 0, 0] },
         },
       ],
     });
@@ -55,22 +55,22 @@ export default function KpiPanel({
     const chart = echarts.init(el, undefined, { renderer: 'canvas' });
     chart.setOption({
       backgroundColor: 'transparent',
-      textStyle: { color: '#c8d8e8', fontFamily: 'Inter, sans-serif' },
+      textStyle: { color: '#5d6579', fontFamily: 'Inter, sans-serif' },
       tooltip: { trigger: 'axis', formatter: (p: Array<{ value: number }>) => `${p[0].value}% no prazo` },
       grid: { left: 70, right: 24, top: 28, bottom: 28 },
-      title: { text: 'No prazo por região', left: 0, textStyle: { color: '#e8f1f8', fontSize: 14 } },
-      xAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%' }, splitLine: { lineStyle: { color: '#132c47' } } },
+      title: { text: 'No prazo por região', left: 0, textStyle: { color: '#151a2d', fontSize: 14 } },
+      xAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%' }, splitLine: { lineStyle: { color: '#edf0f6' } } },
       yAxis: {
         type: 'category',
         data: kpis.map((k) => k.regionName),
-        axisLine: { lineStyle: { color: '#1e3a56' } },
+        axisLine: { lineStyle: { color: '#dfe4f1' } },
       },
       series: [
         {
           type: 'bar',
           data: kpis.map((k) => ({
             value: k.onTimePct,
-            itemStyle: { color: k.status === 'ok' ? '#00D4B8' : k.status === 'atencao' ? '#FFB020' : '#ff5c5c', borderRadius: [0, 4, 4, 0] },
+            itemStyle: { color: k.status === 'ok' ? '#2e9e5b' : k.status === 'atencao' ? '#e07b18' : '#ef3b45', borderRadius: [0, 4, 4, 0] },
           })),
         },
       ],

@@ -1,20 +1,20 @@
-// Mapa vivo: deck.gl (TileLayer de base + ArcLayer + HexagonLayer).
-// Base Esri Dark Gray Canvas via tiles públicos (sem chave, sem MapLibre).
-// A CARTO passou a exigir API key no basemaps.cartocdn.com (ago/set 2026) e
-// sem chave os tiles voltam só com a marca d'água "API KEY REQUIRED".
-// Esri Canvas é gratuito, sem chave, tema escuro — e a ordem dos
-// placeholders é {z}/{y}/{x} (y antes de x), diferente do padrão {z}/{x}/{y}.
-// Cada entrega é um arco animado origem -> destino; a densidade vira
-// hexágonos 3D cuja altura é o volume.
+// Mapa vivo no padrão WareTrack: basemap claro Esri Light Gray Canvas
+// (sem chave, verificado com HTTP 200 em 2026-12-06), hexbins e arcos na
+// rampa azul → âmbar → vermelho, overlays de vidro fosco.
+// Ordem dos placeholders Esri: {z}/{y}/{x} (y antes de x).
+// Cada entrega é um arco origem -> destino; a densidade vira hexágonos 3D
+// cuja altura é o volume.
 import { useMemo, useState } from 'react';
 import DeckGL from 'deck.gl';
 import { ArcLayer, BitmapLayer, HexagonLayer } from 'deck.gl';
 import type { PickingInfo } from '@deck.gl/core';
 import { TileLayer } from '@deck.gl/geo-layers';
 import type { TileLayerProps } from '@deck.gl/geo-layers';
-import { WAREHOUSES, warehouseById } from '../lib/data';
+import { MAP_COLORS } from '../lib/theme';
+import { warehouseById } from '../lib/data';
 import { aggregateHexbin, HEXBIN_ELEVATION_SCALE } from '../lib/hexbin';
-import type { Delivery, HexCell } from '../lib/types';
+import type { Delivery } from '../lib/types';
+import type { CameraCmd } from './Scene3D';
 
 /** Dado de um arco (uma entrega) no ArcLayer. */
 interface ArcDatum {
@@ -30,14 +30,33 @@ type RenderSubLayersProps = Parameters<
   NonNullable<TileLayerProps<string>['renderSubLayers']>
 >[0];
 
+const HOME_VIEW = { longitude: -43.95, latitude: -19.9, zoom: 10, pitch: 45, bearing: 0 };
+
 export default function MapView({
   deliveries,
   timeMin,
+  cameraCmd = null,
 }: {
   deliveries: Delivery[];
   timeMin: number;
+  cameraCmd?: CameraCmd;
 }) {
-  const [hover, setHover] = useState<string | null>(null);
+  const [viewState, setViewState] = useState(HOME_VIEW);
+  const [prevCmdNonce, setPrevCmdNonce] = useState<number | null>(null);
+
+  // Controles do mapa (zoom/rotação/home) aplicados ao viewState do deck.gl.
+  // Padrão React para "ajustar estado quando uma prop muda": setState durante
+  // a renderização (re-render imediato, sem commit) — não num efeito.
+  if (cameraCmd && cameraCmd.nonce !== prevCmdNonce) {
+    setPrevCmdNonce(cameraCmd.nonce);
+    setViewState((v) => {
+      if (cameraCmd.cmd === 'zoomIn') return { ...v, zoom: Math.min(v.zoom + 1, 16) };
+      if (cameraCmd.cmd === 'zoomOut') return { ...v, zoom: Math.max(v.zoom - 1, 7) };
+      if (cameraCmd.cmd === 'rotateLeft') return { ...v, bearing: v.bearing - 30 };
+      if (cameraCmd.cmd === 'rotateRight') return { ...v, bearing: v.bearing + 30 };
+      return HOME_VIEW;
+    });
+  }
 
   // Renderiza um tile de imagem (base ou rótulos) no retângulo do tile.
   // Compartilhado pelos dois TileLayers (Esri Base + Esri Reference).
@@ -76,8 +95,8 @@ export default function MapView({
   const layers = [
     new TileLayer({
       id: 'base',
-      // Esri Dark Gray Canvas — gratuito, sem chave. Ordem Esri: {z}/{y}/{x}.
-      data: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+      // Esri Light Gray Canvas — gratuito, sem chave. Ordem Esri: {z}/{y}/{x}.
+      data: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
       minZoom: 0,
       maxZoom: 19,
       tileSize: 256,
@@ -85,8 +104,8 @@ export default function MapView({
     }),
     new TileLayer({
       id: 'labels',
-      // Rótulos do Esri Dark Gray Canvas (PNG com transparência, sobre a base).
-      data: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+      // Rótulos do Esri Light Gray Canvas (PNG com transparência, sobre a base).
+      data: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
       minZoom: 0,
       maxZoom: 19,
       tileSize: 256,
@@ -103,46 +122,30 @@ export default function MapView({
       extruded: true,
       coverage: 0.9,
       upperPercentile: 100,
-      colorRange: [
-        [0, 212, 184],
-        [0, 160, 140],
-        [255, 176, 32],
-        [255, 120, 40],
-        [255, 92, 92],
-        [200, 40, 40],
-      ],
+      colorRange: MAP_COLORS.hexRange,
       pickable: true,
-      onHover: (info: PickingInfo<HexCell>): boolean => {
-        if (info.object) {
-          setHover(
-            `${info.object.count} entregas · ${info.object.volume} unidades · ${info.object.delayed} atrasadas`,
-          );
-        } else setHover(null);
-        return true;
-      },
+      onHover: (): boolean => true,
     }),
     new ArcLayer({
       id: 'arcs',
       data: arcs,
       getSourcePosition: (d) => d.source,
       getTargetPosition: (d) => d.target,
-      getSourceColor: [0, 212, 184],
-      getTargetColor: (d) => (d.delayed ? [255, 92, 92] : [255, 176, 32]),
+      getSourceColor: MAP_COLORS.arcSource,
+      getTargetColor: (d) => (d.delayed ? MAP_COLORS.arcTargetLate : MAP_COLORS.arcTargetOnTime),
       getWidth: (d) => Math.min(6, 1 + d.load / 30),
       getHeight: 0.4,
       pickable: true,
-      onHover: (info: PickingInfo<ArcDatum>): boolean => {
-        if (info.object) setHover(`Entrega ${info.object.id} · ${info.object.load} unidades`);
-        else setHover(null);
-        return true;
-      },
+      onHover: (): boolean => true,
     }),
   ];
 
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <DeckGL
-        initialViewState={{ longitude: -43.95, latitude: -19.9, zoom: 10, pitch: 45, bearing: 0 }}
+        initialViewState={HOME_VIEW}
+        viewState={viewState}
+        onViewStateChange={(e) => setViewState(e.viewState as typeof HOME_VIEW)}
         controller
         layers={layers}
         getTooltip={(info: PickingInfo) => {
@@ -150,48 +153,15 @@ export default function MapView({
           return obj && typeof obj.id === 'string' ? `Entrega ${obj.id}` : null;
         }}
       />
-      <div
-        style={{
-          position: 'absolute',
-          left: 12,
-          bottom: 12,
-          background: 'rgba(10,22,40,0.9)',
-          border: '1px solid #00D4B8',
-          borderRadius: 8,
-          padding: '8px 12px',
-          fontSize: 13,
-          color: '#e8f1f8',
-          pointerEvents: 'none',
-        }}
-        aria-live="polite"
-      >
-        {hover ?? `${arcs.length} arcos ativos · ${cells.length} células de densidade`}
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          right: 12,
-          top: 12,
-          background: 'rgba(10,22,40,0.9)',
-          border: '1px solid #1e3a56',
-          borderRadius: 8,
-          padding: '8px 12px',
-          fontSize: 12,
-          color: '#9fb3c8',
-        }}
-      >
-        {WAREHOUSES.map((w) => (
-          <div key={w.id}>◆ {w.shortName}</div>
-        ))}
-        <div style={{ marginTop: 4 }}>— arco teal: no prazo · arco vermelho: atrasado</div>
-      </div>
+      {/* Legenda e contagem de arcos/células vivem no painel de detalhes do
+          HUD (App) — aqui ficam só o mapa e a atribuição do basemap. */}
       <div
         style={{
           position: 'absolute',
           right: 12,
           bottom: 12,
           fontSize: 10,
-          color: '#5b7a99',
+          color: '#8a92a6',
           pointerEvents: 'none',
         }}
       >

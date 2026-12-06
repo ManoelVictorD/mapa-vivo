@@ -34,7 +34,7 @@ superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
 
 | Camada | Controle |
 |---|---|
-| Cálculo | Estado é função pura e determinística das entregas (`stateAtTime`); 35 testes automatizados, incluindo o CSV de exemplo e a integridade dos dados sintéticos |
+| Cálculo | Estado é função pura e determinística das entregas (`stateAtTime`); 42 testes automatizados, incluindo o CSV de exemplo, a integridade dos dados sintéticos e o tema VivaLog/WareTrack (`tests/theme.test.ts`) |
 | Entrada | Parser de CSV validado e limitado (máx. 5.000 linhas; acima disso, recusa); `sanitizeText` remove `<>\"'&` e limita a 80 caracteres; nada do arquivo é executado; sem `eval`, sem `dangerouslySetInnerHTML` |
 | Navegador | CSP via `<meta>`; React escapa texto por padrão; sem script/fonte de terceiros em runtime (fontes auto-hospedadas); tiles Esri são só imagens (sem script) |
 | Dependências | Lockfile versionado; Dependabot (npm + Actions); `npm audit` no CI; Trivy (HIGH/CRITICAL) no CI; Semgrep (SAST) no CI; ESLint + typecheck no CI |
