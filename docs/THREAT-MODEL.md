@@ -58,3 +58,10 @@ superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
 4. **Trivy/Semgrep só cobrem vulnerabilidades conhecidas.** Zero-day em
    dependência não é detectado. Mitigação: Dependabot contínuo; deck.gl e
    three são dependências grandes e auditadas pela comunidade.
+5. **tinypool 1.1.1 (via vitest) tinha 2 RCEs críticos (GHSA-5gmw-xhrv-c9v3,
+   GHSA-85c8-ppgw-ccpr).** CORRIGIDO, não aceito: `overrides` no
+   `package.json` fixa tinypool em 2.2.0 (primeira versão com o fix das
+   duas). É dependência dev-only (runner de testes, nunca vai para o
+   bundle nem é exposta à rede). Verificado: 35/35 testes, lint, typecheck
+   e build passam com o override. Se o vitest for atualizado para 4.x/5.x
+   no futuro, o override pode ser removido.
