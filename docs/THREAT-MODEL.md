@@ -58,3 +58,40 @@ superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
 4. **Trivy/Semgrep só cobrem vulnerabilidades conhecidas.** Zero-day em
    dependência não é detectado. Mitigação: Dependabot contínuo; deck.gl e
    three são dependências grandes e auditadas pela comunidade.
+5. **tinypool 1.1.1 (via vitest) tinha 2 RCEs críticos (GHSA-5gmw-xhrv-c9v3,
+   GHSA-85c8-ppgw-ccpr).** CORRIGIDO, não aceito: `overrides` no
+   `package.json` fixa tinypool em 2.2.0 (primeira versão com o fix das
+   duas). É dependência dev-only (runner de testes, nunca vai para o
+   bundle nem é exposta à rede). Verificado: 35/35 testes, lint, typecheck
+   e build passam com o override. Se o vitest for atualizado para 4.x/5.x
+   no futuro, o override pode ser removido.
+6. **maplibre-gl 4.7.1 tinha XSS crítico (GHSA-jrc7-96c5-q579).** CORRIGIDO:
+   `overrides` fixa maplibre-gl em 5.24.1 (primeira versão com o fix).
+   O deck.gl aceita `^4.5.1 || ^5.0.0 || ^6.0.0`, então 5.24.1 é
+   compatível por declaração do próprio deck.gl. Verificado: testes, lint,
+   typecheck e build passam.
+7. **image-size 0.7.4 tinha DoS alto (GHSA-w3rx-r6r6-pgpr).** CORRIGIDO:
+   `overrides` fixa image-size em 2.0.3 (primeira versão com o fix). O
+   único consumidor é o CLI do texture-compressor (`getImageSize(path)`,
+   ferramenta offline — não vai para o bundle do navegador e não é
+   invocado por nenhum script do projeto); a chamada `imageSize(path)` é
+   compatível com a 2.x. Verificado: testes, lint, typecheck e build
+   passam; o bundle não contém image-size.
+8. **Vulnerabilidades MODERADAS restantes (não bloqueiam o `npm audit
+   --audit-level=high` do CI, mas são conhecidas).** Fix exigiria major
+   bump — decisão do mantenedor (via Dependabot), não aplicado aqui:
+   echarts 5.6.0 XSS (GHSA-fgmj-fm8m-jvvx, fix 6.1.0 — major; echarts é
+   dependência direta e está no bundle; o XSS exige conteúdo malicioso
+   injetado nos dados do gráfico, e os dados são sintéticos/locais);
+   @vitest/mocker (GHSA-82fw-gwwq-j7x9, GHSA-qxg6-89mg-rqv8, fix vitest
+   4.1.12 — dev-only); esbuild 0.21.5 (GHSA-67mh-4wv8-2f99, fix vite
+   8.4.1 — dev-only, dev server local); fflate (GHSA-px8p-9vwx-vf98,
+   fix deck.gl 9.0.6 — DoS por ZIP malformado, fora do fluxo do app);
+   minimatch 9.0.9 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, fix via
+   typescript-eslint — dev-only). Revisar a cada bump do Dependabot.
+9. **Vulnerabilidades HIGH/CRÍTICA — CORRIGIDAS em 06/12/2026 (major bump).** O passo de audit do CI é informativo (`continue-on-error`) por isso — o relatório completo é impresso a cada run, nada é escondido:
+   - vite 5.4.21 HIGH GHSA-587h-7wmj-h5pm (launch-editor, bypass de
+     `fs.existsSync`). **CORRIGIDO:** vite 6.4.6 (commit d9219a0, CI run 47650394136 verde).
+   - vitest 2.1.9 CRÍTICO GHSA-5xrq-8626-4rwp (leitura/execução arbitrária
+     via Vitest UI server). **CORRIGIDO:** vitest 3.2.7 (commit d9219a0, CI run 47650394136 verde).
+   Também atualizado: @vitejs/plugin-react 4.7.0 → 5.2.0; esbuild 0.21.5 → 0.25.12 (via vite 6); tinypool 2.2.0 (override mantido). Nenhuma mudança de código ou config foi necessária; build, lint, typecheck e 35/35 testes passam. `npm audit --audit-level=high` no CI: exit 0 (zero high/critical). O PR do Dependabot para vitest 5.1.2 (versão errada) não foi usado.
