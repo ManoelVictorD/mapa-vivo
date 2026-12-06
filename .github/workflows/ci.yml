@@ -28,18 +28,13 @@ jobs:
         run: npm run typecheck
       - run: npm test
       - run: npm run build
-      # Auditoria INFORMATIVA (não bloqueia o CI): o relatório completo é
-      # impresso a cada run. As 2 pendências high/critical restantes exigem
-      # major bump da toolchain e aguardam decisão do mantenedor (via
-      # Dependabot, não mergear sem validar):
-      #  - vite 5.4.21 HIGH GHSA-587h-7wmj-h5pm (launch-editor) — fix: vite 6.4.4+
-      #    (major; exige também @vitejs/plugin-react 5.x, que só aceita vite 6)
-      #  - vitest 2.1.9 CRÍTICO GHSA-5xrq-8626-4rwp (UI server) — fix: vitest 3.2.6+
-      #    (major; o servidor de UI nunca roda no CI nem no build)
-      # Risco atual: dev-only (build/teste local + CI); nada disso vai para o
-      # bundle nem é exposto à rede. Ver docs/THREAT-MODEL.md item 9.
+      # Auditoria BLOQUEANTE em alta/crítica (decisão do mantenedor, 06/12/2026):
+      # o CI falha se o npm audit encontrar vulnerabilidade HIGH ou CRITICAL.
+      # Low/moderate continuam só como aviso (não travam). As 2 pendências
+      # high/critical da toolchain (vite 5.4.21 HIGH, vitest 2.1.9 CRÍTICO)
+      # foram resolvidas pelo major bump (vite 6.4.6, vitest 3.2.7) em 06/12/2026.
+      # Ver docs/THREAT-MODEL.md item 9.
       - name: Auditoria de dependências (npm audit)
-        continue-on-error: true
         run: npm audit --audit-level=high
 
   gitleaks:
