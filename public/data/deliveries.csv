@@ -1,0 +1,11 @@
+id,origem,regiao,partida_prevista,chegada_prevista,carga_unidades,custo_brl
+ENT-001,cd-central,centro,07:30,08:45,42,58.90
+ENT-002,cd-oeste,norte,08:00,09:20,18,41.30
+ENT-003,cd-sul,sul,09:15,10:30,65,72.10
+ENT-004,cd-norte,leste,08:45,10:05,27,49.80
+ENT-005,cd-central,oeste,10:00,11:10,83,88.40
+ENT-006,cd-oeste,centro,11:30,12:40,12,33.20
+ENT-007,cd-sul,norte,13:00,14:25,54,66.70
+ENT-008,cd-norte,sul,14:15,15:30,39,61.50
+ENT-009,cd-central,leste,15:45,17:00,71,79.90
+ENT-010,cd-oeste,oeste,16:30,17:45,23,44.60
