@@ -115,12 +115,14 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   - PinnedDependencies 8 — `pip install semgrep` sem hash (o Scorecard exige hash); todas as Actions estão fixadas por SHA (A17). Melhoria P2: avaliar instalação do Semgrep com hash.
   - SAST 9 — 15 de 19 commits cobertos por SAST (commits anteriores à entrada do SAST); sobe sozinho com novos commits.
   - Vulnerabilities 9 — 1 advisory MEDIUM (fflate, item 8 acima — corrigido no pente fino); sobe quando o alerta fechar.
-- **SBOM (A25):** sem releases no GitHub — o deploy é o build do Pages
-  a partir do lockfile versionado, que lista todas as dependências com
-  versão e hash de integridade (é o inventário de componentes do artefato
-  publicado). Sem artefato de release para anexar SBOM; motivo registrado.
-- **Plano de incidente (A26):** ver `SECURITY.md`, seção "Resposta a
-  incidente" (quem, conter, prazo, comunicar, registrar).
+- **SBOM (A25):** desde 2026-12-07 o CI tem o job `sbom` (CycloneDX,
+  artefato `sbom-cyclonedx`, retenção de 90 dias) a cada push/PR no
+  `main`. Sem releases no GitHub — o deploy é o build do Pages a
+  partir do lockfile versionado. O SBOM do artefato publicado é o do
+  job de CI, não um anexo de release.
+- **Plano de incidente (A26):** `docs/INCIDENT-RESPONSE.md` (criado em
+  2026-12-07, correção da auditoria baseline v2.3). A seção "Resposta a
+  incidente" do `SECURITY.md` continua existindo.
 - **Domínio (A27):** N/A — o projeto não tem domínio próprio (publicado
   no subdomínio padrão do GitHub Pages).
 - **Monitoramento (A28):** workflow `.github/workflows/uptime.yml`
@@ -132,3 +134,23 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   (continuam `disabled`) — não há padrão customizado definido, então não
   há o que verificar; reavaliar via interface do GitHub se um padrão
   customizado for criado.
+
+## Correções 2026-12-07 (auditoria baseline v2.3)
+
+- **A34 (`actions.lock`):** lockfile gerado + job `lockfile` no CI
+  (`gh actions-lock --verify`).
+- **A21 (teste adversário):** `docs/TESTE-ADVERSARIO.md` + suíte
+  `tests/adversario.test.ts` (15 vetores). Achados reais e corrigidos:
+  `advanceTo(state, Infinity)` travava a aba para sempre (teto de um
+  dia operacional inteiro em `src/lib/simulation.ts`);
+  `minutesToClock`/`dayProgress`/`formatDuration` com NaN/Infinity
+  devolviam `"NaN:NaN"`/NaN para a tela (guardas de valor finito em
+  `src/lib/time.ts`).
+- **zizmor:** `zizmor .github/workflows/` limpo em 2026-12-07 (job
+  `zizmor` no CI); corrigidos `artipacked` (`persist-credentials: false`
+  em todos os checkouts) e `excessive-permissions` do `pages.yml`
+  (escritas movidas para o job `deploy`).
+- **Scorecard — SASTID (detecção desatualizada):** o check fica
+  abaixo de 10, mas Semgrep e CodeQL rodam com SARIF no CI e estão
+  verdes — a detecção do Scorecard não reconhece o setup atual.
+- **Dependabot:** 0 alertas abertos (verificado 2026-12-07).

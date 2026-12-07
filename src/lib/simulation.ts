@@ -23,6 +23,10 @@ import type {
 const LOAD_MIN = 15; // carregamento antes da saída
 const UNLOAD_MIN = 15; // descarga na chegada
 const MAX_EVENTS = 200;
+// Teto de avanço: um dia operacional inteiro a partir do início.
+// Sem o teto, `advanceTo(state, Infinity)` travava a aba para sempre
+// (o `while` nunca terminava) — ver teste adversário.
+const MAX_ADVANCE_MIN = DAY_START_MIN + 24 * 60;
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
@@ -104,7 +108,7 @@ function queueFor(state: SimState, truckId: string): Delivery[] {
  * Rebobinar = reconstruir do zero com `stateAtTime` (não chamar com toMin menor).
  */
 export function advanceTo(state: SimState, toMin: number): SimState {
-  const target = Math.max(state.timeMin, toMin);
+  const target = Math.min(Math.max(state.timeMin, toMin), MAX_ADVANCE_MIN);
   while (state.timeMin < target) {
     state.timeMin += 1;
     stepMinute(state);
