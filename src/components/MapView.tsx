@@ -140,10 +140,13 @@ export default function MapView({
     }),
   ];
 
+  // Câmera 100% controlada (viewState + onViewStateChange; o valor inicial
+  // vem do useState(HOME_VIEW)). NÃO passar `initialViewState` junto: o
+  // deck.gl avisa no console ("View state tracking is disabled") quando
+  // os dois são fornecidos — e o A39 exige console silencioso.
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <DeckGL
-        initialViewState={HOME_VIEW}
         viewState={viewState}
         onViewStateChange={(e) => setViewState(e.viewState as typeof HOME_VIEW)}
         controller

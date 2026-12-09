@@ -5,6 +5,7 @@
     "@deck.gl/layers": "^9.0.35",
     "@deck.gl/mapbox": "^9.0.35",
     "@fontsource/inter": "^5.2.5",
+    "@luma.gl/core": "^9.4.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "deck.gl": "^9.0.35",
@@ -29,7 +30,7 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=24.22.3"
   },
   "license": "MIT",
   "name": "mapa-vivo",
