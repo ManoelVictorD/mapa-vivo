@@ -1,4 +1,3 @@
-HTTP 200 — file README.md (6932 bytes, sha 1d892f59d42172817d0c3b30cbc885395a749b47):
 # VivaLog (mapa-vivo) — Torre de controle logística 3D em tempo real
 
 [![CI](https://github.com/ManoelVictorD/mapa-vivo/actions/workflows/ci.yml/badge.svg)](https://github.com/ManoelVictorD/mapa-vivo/actions/workflows/ci.yml)
@@ -140,4 +139,5 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).
+
 

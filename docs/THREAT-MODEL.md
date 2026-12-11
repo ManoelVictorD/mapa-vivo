@@ -1,4 +1,3 @@
-HTTP 200 — file docs/THREAT-MODEL.md (12402 bytes, sha 395b2d6a74a953df9bd27383adec6c6709da609a):
 # Modelo de ameaça — mapa-vivo
 
 > Método: ativos → atacantes → controles. Revisar a cada mudança de escopo.
@@ -159,4 +158,5 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   abaixo de 10, mas Semgrep e CodeQL rodam com SARIF no CI e estão
   verdes — a detecção do Scorecard não reconhece o setup atual.
 - **Dependabot:** 0 alertas abertos (verificado 2026-12-07).
+
 
