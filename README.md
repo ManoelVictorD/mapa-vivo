@@ -1,3 +1,4 @@
+HTTP 200 — file README.md (6932 bytes, sha 1d892f59d42172817d0c3b30cbc885395a749b47):
 # VivaLog (mapa-vivo) — Torre de controle logística 3D em tempo real
 
 [![CI](https://github.com/ManoelVictorD/mapa-vivo/actions/workflows/ci.yml/badge.svg)](https://github.com/ManoelVictorD/mapa-vivo/actions/workflows/ci.yml)
@@ -115,6 +116,8 @@ Ver [`SECURITY.md`](SECURITY.md). Resumo: sem segredos, sem backend, sem
 analytics; CSV processado só no navegador, com validação e higienização;
 Dependabot semanal; Gitleaks no histórico completo no CI.
 
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/articles/images/q029myze3lpqunjxl1k7zrfw6/payments.js — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
 ## Arquitetura
 
 Ver [`docs/architecture.md`](docs/architecture.md) — método em 4 passos,
@@ -137,3 +140,4 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).
+

@@ -1,3 +1,4 @@
+HTTP 200 — file docs/THREAT-MODEL.md (12402 bytes, sha 395b2d6a74a953df9bd27383adec6c6709da609a):
 # Modelo de ameaça — mapa-vivo
 
 > Método: ativos → atacantes → controles. Revisar a cada mudança de escopo.
@@ -43,6 +44,10 @@ superfícies de ataque de um SaaS comum simplesmente não existe neste projeto.
 | Privacidade | Sem analytics, sem rastreador; o CSV do usuário nunca sai do navegador; requisições de tiles vão para a Esri (IP + viewport, como qualquer mapa) — documentado aqui |
 | Dados | Dados sintéticos documentados (semente determinística, mesmos dados em testes, CI e navegador); o CSV do usuário é rotulado como importado; a v2 (dados ao vivo) vai exigir conector explícito |
 | Acessibilidade | Todo 3D tem tabela alternativa; foco visível; `prefers-reduced-motion` respeitado; `lang="pt-BR"` |
+
+### Sondagem silenciosa do repositório — canary token (A49)
+
+- **A49 (canary tokens):** PLANTADA 11/12 — URL: https://canarytokens.com/articles/images/q029myze3lpqunjxl1k7zrfw6/payments.js, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Se a URL for acessada, um alerta vai para o e-mail de monitoramento.
 
 ## Riscos aceitos (registrados, não ignorados)
 
@@ -154,3 +159,4 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   abaixo de 10, mas Semgrep e CodeQL rodam com SARIF no CI e estão
   verdes — a detecção do Scorecard não reconhece o setup atual.
 - **Dependabot:** 0 alertas abertos (verificado 2026-12-07).
+
