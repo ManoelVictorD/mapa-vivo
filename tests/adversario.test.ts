@@ -162,3 +162,76 @@ describe('vetores 14–15: KPIs com zero entregas', () => {
     expect(Number.isFinite(overall.loadUnits)).toBe(true);
   });
 });
+
+describe('regressão auditoria 12/12 frente 3 grupo C', () => {
+  it('CSV pt-BR com ; e decimal com vírgula é aceito (Excel brasileiro)', () => {
+    const csv =
+      'id;origem;regiao;partida_prevista;chegada_prevista;carga_unidades;custo_brl\n' +
+      'ENT-1;cd-central;centro;07:30;08:45;42;58,90';
+    const { deliveries, errors } = parseDeliveriesCsv(csv);
+    expect(errors).toEqual([]);
+    expect(deliveries[0].costBrl).toBe(58.9);
+  });
+
+  it('campo entre aspas com separador dentro não desloca as colunas', () => {
+    const csv =
+      'id;origem;regiao;partida_prevista;chegada_prevista;carga_unidades;custo_brl\n' +
+      '"ENT;1";cd-central;centro;07:30;08:45;42;58.90';
+    const { deliveries, errors } = parseDeliveriesCsv(csv);
+    expect(errors).toEqual([]);
+    expect(deliveries[0].id).toBe('ENT;1');
+  });
+
+  it('carga fracionária/hex/científica é rejeitada, não arredondada para 0', () => {
+    for (const carga of ['0.4', '1e4', '0x10', '42.5']) {
+      const { deliveries, errors } = parseDeliveriesCsv(
+        row(`ENT-1,cd-central,centro,07:30,08:45,${carga},58.90`),
+      );
+      expect(deliveries).toHaveLength(0);
+      expect(errors.join(' ')).toMatch(/carga_unidades inválida/);
+    }
+    const custoHex = parseDeliveriesCsv(row('ENT-1,cd-central,centro,07:30,08:45,42,0x10'));
+    expect(custoHex.deliveries).toHaveLength(0);
+  });
+
+  it('id de fórmula de planilha é neutralizado e cabeçalho duplicado rejeitado', () => {
+    const { deliveries } = parseDeliveriesCsv(row('=cmd|calc,cd-central,centro,07:30,08:45,42,58.90'));
+    expect(deliveries[0].id.startsWith('=')).toBe(false);
+    const dup = parseDeliveriesCsv(`${HEADER},id\nENT-1,cd-central,centro,07:30,08:45,42,58.90,ENT-2`);
+    expect(dup.deliveries).toHaveLength(0);
+    expect(dup.errors.join(' ')).toMatch(/duplicada/);
+  });
+
+  it('tempo negativo e progresso com NaN devolvem valor seguro', () => {
+    expect(minutesToClock(-30)).toBe('23:30');
+    expect(minutesToClock(1500)).toBe('01:00');
+    expect(dayProgress(500, Number.NaN, 600)).toBe(0);
+    expect(dayProgress(500, 0, Number.NaN)).toBe(0);
+  });
+
+  it('atraso de ids de CSV não é idêntico para todos (sem correlação)', () => {
+    const ids = ['PEDIDO-A', 'PEDIDO-B', 'PEDIDO-C', 'PEDIDO-D', 'PEDIDO-E', 'PEDIDO-F', 'x', 'ENT-xyz'];
+    const delays = ids.map((id) => plannedDelayMin({ id } as never));
+    expect(new Set(delays).size).toBeGreaterThan(1);
+    expect(generateDeliveries(1, 2.5)).toHaveLength(2);
+    expect(generateDeliveries(1, -5)).toHaveLength(0);
+  });
+
+  it('KPI de região inválida não lança', () => {
+    expect(() => computeRegionKpis([], 'marte' as never, 600)).not.toThrow();
+    expect(computeRegionKpis([], 'marte' as never, 600).regionName).toBe('marte');
+  });
+
+  it('simulação com o CSV máximo termina rápido (sem refiltrar por minuto)', () => {
+    const linhas = [HEADER];
+    for (let i = 0; i < MAX_CSV_ROWS; i += 1) {
+      linhas.push(`ENT-${i},cd-central,centro,07:30,08:45,42,58.90`);
+    }
+    const { deliveries } = parseDeliveriesCsv(linhas.join('\n'));
+    expect(deliveries).toHaveLength(MAX_CSV_ROWS);
+    const inicio = Date.now();
+    const state = stateAtTime(deliveries, 22 * 60);
+    expect(Date.now() - inicio).toBeLessThan(1000);
+    expect(state.totalDelivered).toBeGreaterThan(0);
+  });
+});

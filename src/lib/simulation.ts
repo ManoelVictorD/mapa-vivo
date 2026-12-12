@@ -77,12 +77,14 @@ export function createInitialState(deliveries: Delivery[]): SimState {
         occupiedBy: null as string | null,
       })),
     ),
-    deliveries: deliveries.map((d) => ({
-      ...d,
-      status: 'agendada',
-      departActual: null,
-      arriveActual: null,
-    })),
+    deliveries: (Array.isArray(deliveries) ? deliveries : [])
+      .filter((d) => d && typeof d === 'object')
+      .map((d) => ({
+        ...d,
+        status: 'agendada' as const,
+        departActual: null,
+        arriveActual: null,
+      })),
     events: [],
     totalDelivered: 0,
     totalDelayed: 0,
@@ -96,11 +98,47 @@ function pushEvent(state: SimState, event: SimEvent): void {
   }
 }
 
+/**
+ * Filas por caminhão e índice por id, calculados UMA vez por estado.
+ * Antes, `queueFor` filtrava+ordenava as entregas para cada caminhão
+ * em cada minuto simulado: com o CSV máximo (5.000 entregas) o
+ * `stateAtTime` do fim do dia levava ~1,3 s — e a tela recalcula a
+ * cada tick. As entregas são os mesmos objetos (status muta no lugar),
+ * então a fila cacheada continua válida durante todo o avanço.
+ */
+const queueCache = new WeakMap<Delivery[], Map<string, Delivery[]>>();
+const byIdCache = new WeakMap<Delivery[], Map<string, Delivery>>();
+
+function queuesFor(state: SimState): Map<string, Delivery[]> {
+  let queues = queueCache.get(state.deliveries);
+  if (!queues) {
+    queues = new Map();
+    for (const d of state.deliveries) {
+      const fila = queues.get(d.truckId) ?? [];
+      fila.push(d);
+      queues.set(d.truckId, fila);
+    }
+    for (const fila of queues.values()) {
+      fila.sort((a, b) => a.departPlanned - b.departPlanned);
+    }
+    queueCache.set(state.deliveries, queues);
+  }
+  return queues;
+}
+
+function deliveryById(state: SimState, id: string | null): Delivery | undefined {
+  if (id === null) return undefined;
+  let index = byIdCache.get(state.deliveries);
+  if (!index) {
+    index = new Map(state.deliveries.map((d) => [d.id, d]));
+    byIdCache.set(state.deliveries, index);
+  }
+  return index.get(id);
+}
+
 /** Fila de entregas de um caminhão, ordenada pela partida planejada. */
 function queueFor(state: SimState, truckId: string): Delivery[] {
-  return state.deliveries
-    .filter((d) => d.truckId === truckId)
-    .sort((a, b) => a.departPlanned - b.departPlanned);
+  return queuesFor(state).get(truckId) ?? [];
 }
 
 /**
@@ -108,6 +146,7 @@ function queueFor(state: SimState, truckId: string): Delivery[] {
  * Rebobinar = reconstruir do zero com `stateAtTime` (não chamar com toMin menor).
  */
 export function advanceTo(state: SimState, toMin: number): SimState {
+  if (!Number.isFinite(toMin) && toMin !== Number.POSITIVE_INFINITY) return state;
   const target = Math.min(Math.max(state.timeMin, toMin), MAX_ADVANCE_MIN);
   while (state.timeMin < target) {
     state.timeMin += 1;
@@ -147,7 +186,15 @@ function stepMinute(state: SimState): void {
       continue;
     }
 
-    const origin = warehouseById(active.originId);
+    const origin = WAREHOUSES.find((w) => w.id === active.originId);
+    if (!origin || !state.warehouses[active.originId]) {
+      // Origem desconhecida (dado fora do CSV validado): marca como
+      // entregue e libera o caminhão — nunca derruba a simulação.
+      active.status = 'entregue';
+      truck.status = 'parado';
+      truck.deliveryId = null;
+      continue;
+    }
     const delay = plannedDelayMin(active);
     const arriveActual = active.arrivePlanned + delay;
     const unloadEnd = arriveActual + UNLOAD_MIN;
@@ -290,7 +337,7 @@ function stepMinute(state: SimState): void {
       (tr) =>
         tr.status === 'carregando' &&
         tr.deliveryId !== null &&
-        state.deliveries.find((d) => d.id === tr.deliveryId)?.originId === fork.warehouseId,
+        deliveryById(state, tr.deliveryId)?.originId === fork.warehouseId,
     );
     if (loadingHere) {
       fork.state = 'carregando';

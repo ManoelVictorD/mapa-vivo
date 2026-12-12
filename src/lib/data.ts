@@ -62,8 +62,13 @@ const REGION_SPREAD: Record<RegionId, { lat: number; lng: number }> = {
 };
 
 /** Gera as entregas do dia. Determinístico para a semente dada. */
-export function generateDeliveries(seed = 20261206, count = 96): Delivery[] {
-  const rand = mulberry32(seed);
+export function generateDeliveries(seed = 20261206, countInput = 96): Delivery[] {
+  const rand = mulberry32(Number.isFinite(seed) ? seed : 20261206);
+  // Contagem fracionária gerava uma a mais (2.5 -> 3); gigante travaria
+  // a aba. Inteiro travado em 0–5000 (o teto do CSV importado).
+  const count = Number.isFinite(countInput)
+    ? Math.max(0, Math.min(5000, Math.floor(countInput)))
+    : 96;
   const deliveries: Delivery[] = [];
   const regionIds: RegionId[] = ['centro', 'norte', 'sul', 'leste', 'oeste'];
   // Pico da manhã (08h–11h) e da tarde (14h–17h): mistura de duas janelas.
@@ -112,7 +117,21 @@ export function generateDeliveries(seed = 20261206, count = 96): Delivery[] {
 
 /** Atraso (min) de cada entrega, determinístico por id — usado pela simulação. */
 export function plannedDelayMin(delivery: Delivery): number {
-  const rand = mulberry32(9000 + Number(delivery.id.slice(4)));
+  const id = typeof delivery?.id === 'string' ? delivery.id : '';
+  // Ids do gerador (ENT-001) mantêm a semente histórica. Ids do CSV
+  // (PEDIDO-A, x, ENT-xyz) caíam todos em Number(...) = NaN -> mesma
+  // semente para todo mundo: atraso idêntico/correlacionado em todas
+  // as entregas importadas. Fora do padrão, a semente é o hash do id.
+  const sufixo = id.slice(4);
+  let seed: number;
+  if (/^\d+$/.test(sufixo)) {
+    seed = 9000 + Number(sufixo);
+  } else {
+    let hash = 0;
+    for (const ch of id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    seed = 9000 + hash;
+  }
+  const rand = mulberry32(seed);
   const delayed = rand() < 0.22;
   return delayed ? 5 + Math.round(rand() * 40) : 0;
 }
@@ -124,10 +143,12 @@ export function warehouseById(id: string): Warehouse {
 }
 
 export function regionById(id: RegionId): Region {
-  return REGIONS.find((r) => r.id === id)!;
+  return REGIONS.find((r) => r.id === id) ?? REGIONS[0];
 }
 
 /** Converte lat/lng para a cena 3D (projeção linear centrada em BH). */
 export function latLngToScene(lat: number, lng: number): { x: number; z: number } {
-  return { x: (lng + 43.9345) * 220, z: (lat + 19.9167) * 220 };
+  const safeLat = Number.isFinite(lat) ? lat : -19.9167;
+  const safeLng = Number.isFinite(lng) ? lng : -43.9345;
+  return { x: (safeLng + 43.9345) * 220, z: (safeLat + 19.9167) * 220 };
 }

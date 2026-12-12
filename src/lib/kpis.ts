@@ -12,8 +12,11 @@ export function computeRegionKpis(
   regionId: RegionId,
   timeMin: number,
 ): RegionKpis {
-  const region = REGIONS.find((r) => r.id === regionId)!;
-  const list = deliveries.filter((d) => d.region === regionId);
+  // Região fora da lista não pode derrubar a tela com TypeError.
+  const region = REGIONS.find((r) => r.id === regionId);
+  const list = (Array.isArray(deliveries) ? deliveries : []).filter(
+    (d) => d && d.region === regionId,
+  );
   const started = list.filter((d) => d.departPlanned <= timeMin);
   let delivered = 0;
   let onTime = 0;
@@ -52,7 +55,7 @@ export function computeRegionKpis(
 
   return {
     region: regionId,
-    regionName: region.name,
+    regionName: region?.name ?? String(regionId),
     total,
     delivered,
     onTime,
