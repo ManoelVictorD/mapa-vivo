@@ -7,6 +7,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # @luma.gl/core 9.4.x exige deck.gl 9.4.x (peer); atualizar o conjunto
+    # deck.gl+@luma.gl junto, nunca isolado (dynamic failure 13/12/2026).
+    ignore:
+      - dependency-name: "@luma.gl/core"
   - package-ecosystem: github-actions
     directory: /
     cooldown:
