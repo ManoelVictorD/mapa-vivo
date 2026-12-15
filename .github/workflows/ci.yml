@@ -38,6 +38,15 @@ jobs:
       # Ver docs/THREAT-MODEL.md item 9.
       - name: Auditoria de dependências (npm audit)
         run: npm audit --audit-level=high
+      - name: Checar lockfile contra versões comprometidas (A36)
+        run: |
+          if grep -E "flat-cache@6\.1\.24|file-entry-cache@11\.1\.[67]|keyv@6\.0\.0|cacheable-request@13\.0\.20|cacheable@2\.5\.1|cache-manager@7\.2\.10|crypt-validater|node-crypto-validater|grammy-guards|regex-linter@12|connect-express-redis|yourtar-cli|lane-m|@mistral_ai/common|@atomesus-ai/common|pyxcp|gatecrash" package-lock.json; then
+            echo "Lockfile contém versão comprometida conhecida (A36)"; exit 1
+          fi
+          if grep -E '"(git\+https?|github:|https?://[^"]+\.(tgz|tar\.gz))"' package.json; then
+            echo "Dependência por URL git/tarball crua no package.json — proibida (A36)"; exit 1
+          fi
+          echo "A36 OK: nenhuma versão comprometida conhecida no lockfile"
 
   gitleaks:
     name: Gitleaks (histórico completo)

@@ -72,13 +72,13 @@ A marca é **VivaLog** — nome fictício, criado para esta reconstrução.
 ```bash
 git clone https://github.com/ManoelVictorD/mapa-vivo.git
 cd mapa-vivo
-npm install
+npm ci
 npm test     # testes (Vitest)
 npm run dev  # http://localhost:5173
 npm run build
 ```
 
-Requisitos: Node 20+.
+Requisitos: Node 24.24.0 ou mais novo.
 
 ## Dados
 
