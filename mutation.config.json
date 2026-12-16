@@ -1,0 +1,29 @@
+{
+  "score_break": 100,
+  "mutantes": [
+    {
+      "nome": "tolerancia-prazo",
+      "arquivo": "src/lib/kpis.ts",
+      "de": "const ON_TIME_TOLERANCE_MIN = 10;",
+      "para": "const ON_TIME_TOLERANCE_MIN = 0;",
+      "comando": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/elevacao-onda3.test.ts"
+      ]
+    },
+    {
+      "nome": "status-ok-90",
+      "arquivo": "src/lib/kpis.ts",
+      "de": "onTimePct >= 90 ? 'ok'",
+      "para": "onTimePct > 90 ? 'ok'",
+      "comando": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/elevacao-onda3.test.ts"
+      ]
+    }
+  ]
+}

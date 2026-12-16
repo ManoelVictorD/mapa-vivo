@@ -28,7 +28,11 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
-      - run: npm test
+      - run: npx vitest run --coverage
+      - name: Mutação dirigida + frescor (onda 3)
+        run: |
+          node scripts/mutation-check.mjs
+          node scripts/frescor-check.mjs
       - run: npm run build
       # Auditoria BLOQUEANTE em alta/crítica (decisão do mantenedor, 06/12/2026):
       # o CI falha se o npm audit encontrar vulnerabilidade HIGH ou CRITICAL.

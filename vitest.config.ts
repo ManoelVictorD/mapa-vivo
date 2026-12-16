@@ -8,5 +8,12 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    coverage: {
+      provider: "v8",
+      reporter: ["text-summary", "json-summary"],
+      include: ['src/lib/**/*.ts'],
+      exclude: ['src/lib/types.ts', 'src/lib/theme.ts'],
+      thresholds: { lines: 91, statements: 90, functions: 97, branches: 76 },
+    },
   },
 });

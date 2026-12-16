@@ -1,0 +1,6 @@
+{
+  "atualizado_em": "2026-12-16",
+  "validade_dias": 180,
+  "fonte": "dados sintéticos determinísticos (mulberry32, src/lib/data.ts) e CSV/GeoJSON de demonstração em public/data",
+  "natureza": "nenhum dado real de empresa; frescor é revisão semestral da simulação, não coleta externa"
+}
