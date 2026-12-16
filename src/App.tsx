@@ -3,12 +3,17 @@
 // cartões de vidro fosco (KPIs, painel de detalhes, tracker, frota).
 // A lógica é a do mapa-vivo (simulação determinística, KPIs, CSV) — só o
 // visual mudou. Marca fictícia (VivaLog), dados sintéticos de BH/RMBH.
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import CsvUpload from './components/CsvUpload';
 import DataTable from './components/DataTable';
-import KpiPanel from './components/KpiPanel';
-import MapView from './components/MapView';
-import Scene3D, { type SelectedObject, type CameraCmd } from './components/Scene3D';
+// Mapa deck.gl e painel ECharts também fora do bundle inicial.
+const KpiPanel = lazy(() => import('./components/KpiPanel'));
+const MapView = lazy(() => import('./components/MapView'));
+import type { SelectedObject, CameraCmd } from './components/Scene3D';
+
+// Cena 3D (three.js) fora do bundle inicial: a página abre e mostra o
+// HUD na hora; o pátio entra em seguida (16/12/2026, timeout de carga).
+const Scene3D = lazy(() => import('./components/Scene3D'));
 import { DAY_END_MIN, DAY_START_MIN, WAREHOUSES, generateDeliveries, regionById, warehouseById } from './lib/data';
 import { computeAllRegionKpis, computeOverall } from './lib/kpis';
 import { aggregateHexbin } from './lib/hexbin';
@@ -261,9 +266,13 @@ export default function App() {
       <main id="conteudo" className="stage-wrap">
         <div className="stage">
           {view === 'patio' ? (
-            <Scene3D sim={sim} selected={selected} onSelect={setSelected} cameraCmd={cameraCmd} />
+            <Suspense fallback={<div className="cena-carregando" role="status">Carregando o pátio 3D…</div>}>
+              <Scene3D sim={sim} selected={selected} onSelect={setSelected} cameraCmd={cameraCmd} />
+            </Suspense>
           ) : (
-            <MapView deliveries={sim.deliveries} timeMin={timeMin} cameraCmd={cameraCmd} />
+            <Suspense fallback={<div className="cena-carregando" role="status">Carregando o mapa vivo…</div>}>
+              <MapView deliveries={sim.deliveries} timeMin={timeMin} cameraCmd={cameraCmd} />
+            </Suspense>
           )}
         </div>
 
@@ -640,7 +649,9 @@ export default function App() {
                 </button>
               </div>
               <div className="data-drawer__body">
-                <KpiPanel deliveries={deliveries} kpis={kpis} timeMin={timeMin} />
+                <Suspense fallback={<p role="status">Carregando os indicadores…</p>}>
+                  <KpiPanel deliveries={deliveries} kpis={kpis} timeMin={timeMin} />
+                </Suspense>
                 <DataTable deliveries={sim.deliveries} />
                 <section aria-label="Seus dados">
                   <h3>Seus dados</h3>

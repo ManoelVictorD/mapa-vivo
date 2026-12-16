@@ -382,3 +382,5 @@ svg { flex: none; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.cena-carregando { display: grid; place-items: center; height: 100%; min-height: 420px; font-weight: 700; color: #33507a; background: linear-gradient(180deg, #eef4fb, #dfeaf6); }
