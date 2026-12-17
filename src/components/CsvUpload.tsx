@@ -32,6 +32,8 @@ export default function CsvUpload({
       setMessage(
         `${deliveries.length} entregas carregadas do seu CSV${errs.length > 0 ? ` — ${errs.length} linha(s) rejeitada(s), veja abaixo.` : '.'}`,
       );
+    } else if (errs.length === 0) {
+      setMessage('Nenhuma entrega no arquivo — o CSV veio só com o cabeçalho. Adicione linhas e tente de novo; o pátio continua com os dados atuais.');
     } else {
       setMessage(null);
     }

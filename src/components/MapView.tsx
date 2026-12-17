@@ -164,7 +164,7 @@ export default function MapView({
           right: 12,
           bottom: 12,
           fontSize: 10,
-          color: '#8a92a6',
+          color: '#565f73',
           pointerEvents: 'none',
         }}
       >

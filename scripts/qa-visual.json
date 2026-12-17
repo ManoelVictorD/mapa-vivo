@@ -1,0 +1,61 @@
+{
+  "dir": "dist",
+  "base": "/mapa-vivo/",
+  "toolsDir": ".",
+  "baseline": "tests/visual/baseline-desktop.png",
+  "maxDiffRatio": 0.12,
+  "settleMs": 6000,
+  "estados": {
+    "carregando": {
+      "atrasarPadrao": "**/assets/*.js"
+    },
+    "vazio": {
+      "passos": [
+        {
+          "clicarTexto": "^Dados$"
+        },
+        {
+          "esperaTexto": "Dados da operação"
+        },
+        {
+          "enviarArquivo": "input[type=file]",
+          "nomeArquivo": "vazio.csv",
+          "conteudoArquivo": "id,origem,regiao,partida_prevista,chegada_prevista,carga_unidades,custo_brl\n"
+        },
+        {
+          "esperaTexto": "Nenhuma entrega no arquivo"
+        }
+      ]
+    },
+    "erro": {
+      "passos": [
+        {
+          "clicarTexto": "^Dados$"
+        },
+        {
+          "esperaTexto": "Dados da operação"
+        },
+        {
+          "enviarArquivo": "input[type=file]",
+          "nomeArquivo": "ruim.csv",
+          "conteudoArquivo": "lixo,sem,cabecalho\n1,2,3\n"
+        },
+        {
+          "esperaTexto": "Cabeçalho incompleto"
+        }
+      ]
+    }
+  },
+  "consolePermitido": [
+    "GL Driver Message.*GPU stall due to ReadPixels"
+  ],
+  "maskCanvas": false,
+  "passosIniciais": [
+    {
+      "clicarTexto": "Pausar simulação"
+    },
+    {
+      "aguardarMs": 500
+    }
+  ]
+}

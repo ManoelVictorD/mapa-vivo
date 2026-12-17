@@ -523,7 +523,7 @@ export default function App() {
                   type="button"
                   className="tracker__ship"
                   onClick={() => setSelected({ kind: 'truck', id: trackedTruck.id })}
-                  aria-label={`Selecionar caminhão ${trackedTruck.plate}`}
+                  title={`Selecionar caminhão ${trackedTruck.plate}`}
                 >
                   <span aria-hidden="true" style={{ color: 'var(--blue)', display: 'inline-flex' }}><TruckIcon /></span>
                   <span className="tracker__ship-id">#{trackedDelivery.id}</span>
