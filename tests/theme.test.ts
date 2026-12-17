@@ -32,7 +32,7 @@ describe('tema VivaLog (WareTrack)', () => {
 
   it('tokens de UI usam os valores do WareTrack', () => {
     expect(UI.blue).toBe('#2f5bea');
-    expect(UI.green).toBe('#2e9e5b');
+    expect(UI.green).toBe('#1c6b3c'); // verde escurecido p/ contraste AA (axe), mesma família WareTrack
     expect(UI.orange).toBe('#e07b18');
     expect(UI.red).toBe('#ef3b45');
     expect(UI.text).toBe('#151a2d');
