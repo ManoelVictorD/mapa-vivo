@@ -41,3 +41,9 @@ coverage/
 
 # Uploads do usuário (dados carregados no navegador, não versionados)
 uploads/
+
+# higiene elevação ESP-17
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
