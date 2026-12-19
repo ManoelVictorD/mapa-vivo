@@ -263,7 +263,7 @@ export default function App() {
         </div>
       </header>
 
-      <main id="conteudo" className="stage-wrap">
+      <main id="conteudo" tabIndex={-1} className="stage-wrap">
         <div className="stage">
           {view === 'patio' ? (
             <Suspense fallback={<div className="cena-carregando" role="status">Carregando o pátio 3D…</div>}>
