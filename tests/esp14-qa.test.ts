@@ -3,7 +3,7 @@
 // teste real executando nesta suite do CI, so com a biblioteca padrao.
 // Camadas cobertas aqui: Performance, Carga, Estresse, Soak, Spike, Compatibilidade, Dispositivo, Migração/dados, Caos/resiliência, i18n.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-const itLongo = (nome, fn) => it(nome, fn, 60000);
+const itLongo = (nome: string, fn: () => Promise<void> | void) => it(nome, fn, 60000);
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { gzipSync } from "node:zlib";
@@ -64,7 +64,7 @@ describe("ESP-14 carga/estresse/soak/spike sobre o artefato servido", () => {
     base = `http://127.0.0.1:${String((servidor.address() as { port: number }).port)}`;
   });
   afterAll(async () => { await new Promise<void>((r) => servidor.close(() => r())); });
-  async function rajada(total, concorrencia) {
+  async function rajada(total: number, concorrencia: number) {
     const tempos: number[] = []; let erros = 0; let proximo = 0;
     async function trabalhador() {
       while (proximo < total) {
