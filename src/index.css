@@ -384,3 +384,51 @@ svg { flex: none; }
 }
 
 .cena-carregando { display: grid; place-items: center; height: 100%; min-height: 420px; font-weight: 700; color: #33507a; background: linear-gradient(180deg, #eef4fb, #dfeaf6); }
+
+/* Cores forcadas (ESP-16, 2026-12-23): saude do servico, etapa atual do rastreio e aba ativa nao dependem so do ponto colorido.
+   A paleta autoral sai e entram cores do sistema; estado e foco
+   nunca dependem so de cor ou sombra, e o ajuste de cor forcada
+   nunca e desligado. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, [role="button"] { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, [aria-disabled="true"] { color: GrayText;
+    border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-selected="true"], [aria-pressed="true"], [aria-current] {
+    outline: 2px solid Highlight; outline-offset: 1px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 2px solid Highlight; }
+  ::selection { background: Highlight; color: HighlightText; }
+  mark { background: Highlight; color: HighlightText; }
+  .view-switch button[aria-selected="true"],
+  .fleet__tabs button[aria-selected="true"],
+  .fleet__row button[aria-pressed="true"],
+  .icon-btn--active { background: Highlight; color: HighlightText;
+    border: 2px solid Highlight; }
+  .live-pill { border: 1px solid CanvasText; }
+  .live-dot, .fleet__dot, .tracker__dot { background: CanvasText;
+    border: 1px solid CanvasText; }
+  .health-dot { background: Canvas; border: 1px solid CanvasText; }
+  .health-dot.ok { background: CanvasText; }
+  .health-dot.warn { background: GrayText; border-style: dashed; }
+  .health-dot.bad { background: Highlight; border: 2px solid Highlight; }
+  .bar__fill { background: Highlight; }
+  .bar__fill--green { background: CanvasText; }
+  .bar__fill--orange { background: GrayText; }
+  .tracker__step--done .tracker__dot { background: CanvasText; }
+  .tracker__step--current .tracker__dot { background: Highlight;
+    outline: 2px solid Highlight; outline-offset: 1px; }
+  .csv-errors { border: 2px solid Highlight;
+    text-decoration: underline; }
+  .cena-carregando { border: 1px dashed CanvasText; }
+  .stage, .fleet, .tracker { border: 1px solid CanvasText;
+    box-shadow: none; }
+  canvas { border: 1px solid CanvasText; }
+}

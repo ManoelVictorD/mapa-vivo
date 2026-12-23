@@ -56,3 +56,6 @@ scanning + push protection, code scanning, branch protection
 anti-force/delete, topics/homepage/descrição coerentes.
 CHANGELOG criado; code-splitting deck.gl/three/echarts verificado já presente (ESP-15).
 N/A só por superfície inexistente, registrado no relatório do grupo 3.
+
+
+- Operação e incidente (ESP-20): procedimento em `docs/RUNBOOK.md`, com sintomas, diagnóstico, mitigação, rollback e taxa de queima do orçamento de erro.
