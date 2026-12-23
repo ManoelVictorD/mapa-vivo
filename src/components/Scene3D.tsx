@@ -7,13 +7,21 @@
 // Enricho Alkalas (portfólio) — câmera FOV 28, NeutralToneMapping 1.2,
 // hemi 1.3 + sol 2.6 + fill 0.3, materiais matte roughness 0.78.
 // A altura do armazém continua codificando o estoque (recurso do mapa-vivo).
-import { useEffect } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { OrbitControls } from '@react-three/drei';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { CLAY } from '../lib/theme';
 import { WAREHOUSES, warehouseById } from '../lib/data';
 import type { SimState } from '../lib/types';
+import {
+  MonitorQualidadeAdaptativa,
+  classificaGpuTier,
+  movimentoReduzido,
+  perfilQualidadeAdaptativa,
+  sondaSinaisGpu,
+  type GpuTier,
+} from '../lib/gpu-quality';
 
 export type SelectedObject =
   | { kind: 'warehouse'; id: string }
@@ -382,6 +390,18 @@ function DestinationPin({ x, z, late }: { x: number; z: number; late: boolean })
   );
 }
 
+/** Benchmark de frame time dentro do Canvas (A169). */
+function MonitorFrame({ tier, aoTrocar }: { tier: GpuTier; aoTrocar: (tier: GpuTier) => void }) {
+  const monitorRef = useRef<MonitorQualidadeAdaptativa | null>(null);
+  if (monitorRef.current === null) {
+    monitorRef.current = new MonitorQualidadeAdaptativa(tier, aoTrocar);
+  }
+  useFrame((_, delta) => {
+    monitorRef.current?.registrarFrame(delta * 1000);
+  });
+  return null;
+}
+
 export default function Scene3D({
   sim,
   selected,
@@ -393,6 +413,12 @@ export default function Scene3D({
   onSelect: (s: SelectedObject) => void;
   cameraCmd?: CameraCmd;
 }) {
+  // Tier de GPU medido (A169): define dpr, antialias e sombra; sem
+  // WebGL, fallback visivel com os mesmos dados da operacao.
+  const [tier, setTier] = useState<GpuTier>(() => classificaGpuTier(sondaSinaisGpu()));
+  const [contextoPerdido, setContextoPerdido] = useState(false);
+  const perfil = useMemo(() => perfilQualidadeAdaptativa(tier), [tier]);
+  const reduzido = useMemo(() => movimentoReduzido(), []);
   // Direção do caminhão: origem → destino (em rota) ou o inverso (retornando).
   const truckHeading = (t: SimState['trucks'][number]): number => {
     const d = t.deliveryId ? sim.deliveries.find((x) => x.id === t.deliveryId) : undefined;
@@ -423,15 +449,36 @@ export default function Scene3D({
     return null;
   })();
 
+  if (tier === 'sem-webgl' || contextoPerdido) {
+    return (
+      <div className="cena-carregando" role="status" data-fallback-sem-webgl="true" data-gpu-tier={tier}>
+        <p>
+          A cena 3D precisa de WebGL, indisponível neste navegador. A operação continua
+          nos KPIs e no botão Dados, com as mesmas entregas: {sim.deliveries.length}{' '}
+          entregas, {sim.trucks.length} caminhões e {WAREHOUSES.length} armazéns.
+        </p>
+        <ul>
+          {WAREHOUSES.map((w) => (
+            <li key={w.id}>
+              {w.name}: estoque de {sim.warehouses[w.id].stock} de {w.capacity}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <Canvas
       camera={{ position: CAMERA_HOME, fov: 28 }}
-      shadows="percentage"
-      dpr={[1, 2]}
-      gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping }}
+      shadows={perfil.sombras ? 'percentage' : false}
+      dpr={[1, perfil.pixelRatioMax]}
+      gl={{ antialias: perfil.antialias, toneMapping: THREE.NeutralToneMapping }}
       onCreated={({ gl }) => {
         gl.toneMappingExposure = 1.2;
+        gl.domElement.addEventListener('webglcontextlost', () => setContextoPerdido(true));
       }}
+      data-gpu-tier={tier}
       aria-label="Cena 3D da operação logística: armazéns, caminhões, docas e empilhadeiras clicáveis"
       role="img"
     >
@@ -441,7 +488,7 @@ export default function Scene3D({
         position={[-25, 50, 30]}
         intensity={2.6}
         castShadow
-        shadow-mapSize={[4096, 4096]}
+        shadow-mapSize={[perfil.mapaSombra, perfil.mapaSombra]}
         shadow-camera-left={-55}
         shadow-camera-right={55}
         shadow-camera-top={55}
@@ -539,8 +586,9 @@ export default function Scene3D({
           <DestinationPin key={d.id} x={d.destX} z={d.destZ} late={d.status === 'atrasada'} />
         ))}
       {selectedPos && <SelectionGlow x={selectedPos.x} z={selectedPos.z} />}
+      <MonitorFrame tier={tier} aoTrocar={setTier} />
       <OrbitControls
-        enableDamping
+        enableDamping={perfil.rotacaoAutomatica && !reduzido}
         dampingFactor={0.09}
         screenSpacePanning={false}
         zoomToCursor

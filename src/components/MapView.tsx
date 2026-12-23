@@ -15,6 +15,12 @@ import { warehouseById } from '../lib/data';
 import { aggregateHexbin, HEXBIN_ELEVATION_SCALE } from '../lib/hexbin';
 import type { Delivery } from '../lib/types';
 import type { CameraCmd } from './Scene3D';
+import {
+  classificaGpuTier,
+  movimentoReduzido,
+  perfilQualidadeAdaptativa,
+  sondaSinaisGpu,
+} from '../lib/gpu-quality';
 
 /** Dado de um arco (uma entrega) no ArcLayer. */
 interface ArcDatum {
@@ -41,7 +47,12 @@ export default function MapView({
   timeMin: number;
   cameraCmd?: CameraCmd;
 }) {
-  const [viewState, setViewState] = useState(HOME_VIEW);
+  // Tier de GPU medido (A169) tambem no mapa deck.gl (WebGL).
+  const [tier] = useState(() => classificaGpuTier(sondaSinaisGpu()));
+  const perfil = perfilQualidadeAdaptativa(tier);
+  const [viewState, setViewState] = useState(() =>
+    movimentoReduzido() ? { ...HOME_VIEW, pitch: 0 } : HOME_VIEW,
+  );
   const [prevCmdNonce, setPrevCmdNonce] = useState<number | null>(null);
 
   // Controles do mapa (zoom/rotação/home) aplicados ao viewState do deck.gl.
@@ -144,9 +155,22 @@ export default function MapView({
   // vem do useState(HOME_VIEW)). NÃO passar `initialViewState` junto: o
   // deck.gl avisa no console ("View state tracking is disabled") quando
   // os dois são fornecidos — e o A39 exige console silencioso.
+  if (tier === 'sem-webgl') {
+    return (
+      <div className="cena-carregando" role="status" data-fallback-sem-webgl="true" data-gpu-tier={tier}>
+        <p>
+          O mapa precisa de WebGL, indisponível neste navegador. As mesmas entregas
+          estão no botão Dados e nos KPIs: {deliveries.length} entregas no dia,{' '}
+          {deliveries.filter((d) => d.status === 'atrasada').length} atrasadas.
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <div style={{ position: 'relative', width: '100%', height: '100%' }} data-gpu-tier={tier}>
       <DeckGL
+        useDevicePixels={perfil.pixelRatioMax}
         viewState={viewState}
         onViewStateChange={(e) => setViewState(e.viewState as typeof HOME_VIEW)}
         controller
