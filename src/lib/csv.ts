@@ -130,7 +130,7 @@ export function parseDeliveriesCsv(textInput: string): CsvResult {
   );
   const missing = EXPECTED_HEADERS.filter((h) => !headers.includes(h));
   if (missing.length > 0) {
-    errors.push(`Cabeçalho incompleto — faltando: ${missing.join(', ')}.`);
+    errors.push(`Cabeçalho incompleto, faltando: ${missing.join(', ')}.`);
     return { deliveries, errors };
   }
   const duplicados = headers.filter((h, i) => headers.indexOf(h) !== i);
@@ -180,11 +180,11 @@ export function parseDeliveriesCsv(textInput: string): CsvResult {
     // Carga é contagem de unidades: inteira, 1–10000. 0.4 arredondava
     // para 0 e entrava violando o próprio limite anunciado.
     if (!Number.isInteger(load) || load < 1 || load > 10000) {
-      errors.push(`Linha ${rowNo}: carga_unidades inválida (1–10000).`);
+      errors.push(`Linha ${rowNo}: carga_unidades inválida (1 a 10000).`);
       continue;
     }
     if (!Number.isFinite(cost) || cost < 0 || cost > 100000) {
-      errors.push(`Linha ${rowNo}: custo_brl inválido (0–100000).`);
+      errors.push(`Linha ${rowNo}: custo_brl inválido (0 a 100000).`);
       continue;
     }
     const regionDef = REGIONS.find((r) => r.id === region)!;

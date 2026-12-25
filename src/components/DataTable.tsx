@@ -17,7 +17,7 @@ export default function DataTable({ deliveries }: { deliveries: Delivery[] }) {
     WAREHOUSES.find((w) => w.id === id)?.shortName ?? id;
   return (
     <section aria-label="Tabela de entregas" className="table-wrap">
-      <h2>Entregas do dia (tabela — alternativa ao mapa 3D)</h2>
+      <h2>Entregas do dia (tabela: alternativa ao mapa 3D)</h2>
       <table>
         <caption>Lista completa das entregas com origem, região, horários, status, carga e custo.</caption>
         <thead>

@@ -269,7 +269,7 @@ function stepMinute(state: SimState): void {
         pushEvent(state, {
           at: t,
           kind: 'atraso',
-          message: `${active.id} passou do prazo previsto (${minutesToClock(active.arrivePlanned)}) — atraso de ${delay} min.`,
+          message: `${active.id} passou do prazo previsto (${minutesToClock(active.arrivePlanned)}), atraso de ${delay} min.`,
           deliveryId: active.id,
           truckId: truck.id,
         });
@@ -303,7 +303,7 @@ function stepMinute(state: SimState): void {
         pushEvent(state, {
           at: t,
           kind: 'descarga',
-          message: `${active.id} entregue — ${active.loadUnits} unidades descarregadas.`,
+          message: `${active.id} entregue, ${active.loadUnits} unidades descarregadas.`,
           deliveryId: active.id,
           truckId: truck.id,
         });

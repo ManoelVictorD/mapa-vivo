@@ -18,19 +18,19 @@ export const REGIONS: Region[] = [
 
 export const WAREHOUSES: Warehouse[] = [
   {
-    id: 'cd-central', name: 'CD Central — Belo Horizonte', shortName: 'CD Central',
+    id: 'cd-central', name: 'CD Central, Belo Horizonte', shortName: 'CD Central',
     lat: -19.9167, lng: -43.9345, x: 0, z: 0, capacity: 12000, initialStock: 8400, docks: 4,
   },
   {
-    id: 'cd-norte', name: 'CD Norte — Santa Luzia', shortName: 'CD Norte',
+    id: 'cd-norte', name: 'CD Norte, Santa Luzia', shortName: 'CD Norte',
     lat: -19.7695, lng: -43.8523, x: -10, z: -18, capacity: 9000, initialStock: 5100, docks: 3,
   },
   {
-    id: 'cd-sul', name: 'CD Sul — Nova Lima', shortName: 'CD Sul',
+    id: 'cd-sul', name: 'CD Sul, Nova Lima', shortName: 'CD Sul',
     lat: -19.9859, lng: -43.8472, x: 8, z: 18, capacity: 8000, initialStock: 6200, docks: 3,
   },
   {
-    id: 'cd-oeste', name: 'CD Oeste — Contagem', shortName: 'CD Oeste',
+    id: 'cd-oeste', name: 'CD Oeste, Contagem', shortName: 'CD Oeste',
     lat: -19.9317, lng: -44.0536, x: -18, z: 8, capacity: 10000, initialStock: 7300, docks: 4,
   },
 ];

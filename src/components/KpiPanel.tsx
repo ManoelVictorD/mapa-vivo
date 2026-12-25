@@ -88,7 +88,7 @@ export default function KpiPanel({
       <div ref={hourlyRef} style={{ width: '100%', height: 220 }} role="img" aria-label={`Gráfico de entregas por hora. Agora são ${minutesToClock(timeMin)}.`} />
       <div ref={regionRef} style={{ width: '100%', height: 220 }} role="img" aria-label="Gráfico de percentual no prazo por região" />
       <table className="kpi-table">
-        <caption>KPIs por região — alternativa em texto aos gráficos</caption>
+        <caption>KPIs por região, alternativa em texto aos gráficos</caption>
         <thead>
           <tr>
             <th scope="col">Região</th>

@@ -195,7 +195,7 @@ export default function App() {
         <div className="brand">
           <span className="brand__logo" aria-hidden="true"><LogoCube /></span>
           <span>
-            <span className="brand__name">{BRAND.name}</span>
+            <h1 className="brand__name">{BRAND.name}</h1>
             <span className="brand__sub" style={{ display: 'block' }}>{BRAND.region}</span>
           </span>
         </div>
@@ -382,7 +382,7 @@ export default function App() {
                     <div className="detail__row"><dt>Carga</dt><dd>{selectedTruck.loadUnits} un.</dd></div>
                     {selectedDelivery && (
                       <>
-                        <div className="detail__row"><dt>Entrega</dt><dd>{selectedDelivery.id} — {regionById(selectedDelivery.region).name}</dd></div>
+                        <div className="detail__row"><dt>Entrega</dt><dd>{selectedDelivery.id}, {regionById(selectedDelivery.region).name}</dd></div>
                         <div className="detail__row"><dt>Partida prevista</dt><dd>{minutesToClock(selectedDelivery.departPlanned)}</dd></div>
                         <div className="detail__row"><dt>Chegada prevista</dt><dd>{minutesToClock(selectedDelivery.arrivePlanned)}</dd></div>
                       </>
@@ -454,7 +454,7 @@ export default function App() {
                     <span>
                       <span className="detail__eyebrow">VivaLog · BH/RMBH</span>
                       <span className="detail__name" style={{ display: 'block' }}>Operação agora</span>
-                      <span className="detail__sub" style={{ display: 'block' }}>{minutesToClock(timeMin)} — clique num armazém, caminhão ou empilhadeira na cena para ver o status.</span>
+                      <span className="detail__sub" style={{ display: 'block' }}>{minutesToClock(timeMin)}, clique num armazém, caminhão ou empilhadeira na cena para ver o status.</span>
                     </span>
                   </div>
                   <div className="detail__section">
@@ -482,10 +482,10 @@ export default function App() {
                     <ol className="detail__events">
                       {[...sim.events].slice(-5).reverse().map((e, i) => (
                         <li key={`${e.at}-${i}`}>
-                          <strong>{minutesToClock(e.at)}</strong> — {e.message}
+                          <strong>{minutesToClock(e.at)}</strong>, {e.message}
                         </li>
                       ))}
-                      {sim.events.length === 0 && <li>Nenhum evento ainda — o dia começa às 06:00.</li>}
+                      {sim.events.length === 0 && <li>Nenhum evento ainda, o dia começa às 06:00.</li>}
                     </ol>
                   </div>
                 </>
@@ -637,7 +637,7 @@ export default function App() {
               <div className="data-drawer__head">
                 <div>
                   <h2>Dados da operação</h2>
-                  <p>Gráficos, tabela de entregas e importação de CSV — tudo processado no seu navegador.</p>
+                  <p>Gráficos, tabela de entregas e importação de CSV, tudo processado no seu navegador.</p>
                 </div>
                 <button
                   type="button"
@@ -669,12 +669,12 @@ export default function App() {
                       setTimeMin(DAY_START_MIN);
                     }}
                   />
-                  <p className="fineprint">O arquivo é processado só no seu navegador — nada é enviado a nenhum servidor.</p>
+                  <p className="fineprint">O arquivo é processado só no seu navegador, nada é enviado a nenhum servidor.</p>
                 </section>
                 <p className="footer-note">
-                  VivaLog v1 — marca fictícia; dados sintéticos e documentados (nenhum dado real de empresa).
+                  VivaLog v1, marca fictícia; dados sintéticos e documentados (nenhum dado real de empresa).
                   Inspiração de design e dinâmica: WareTrack, de Enricho Alkalas (projeto privado, divulgado
-                  por Valter Perez no LinkedIn) — torre de controle logística 3D em tempo real.
+                  por Valter Perez no LinkedIn), torre de controle logística 3D em tempo real.
                   Mapa base: Esri Light Gray Canvas via deck.gl TileLayer (© Esri · HERE · Garmin · FAO · NOAA · USGS).
                   Armazéns: {WAREHOUSES.map((w) => w.name).join(' · ')}
                 </p>
