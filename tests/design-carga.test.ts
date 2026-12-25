@@ -9,6 +9,6 @@ describe('carga da cena 3D', () => {
     expect(app).toContain('Carregando o pátio 3D');
   });
   it('casca inicial nunca é tela vazia', () => {
-    expect(index).toContain('VivaLog, torre de controle logística');
+    expect(index).toContain('VivaLog: torre de controle logística');
   });
 });
