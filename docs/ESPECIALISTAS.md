@@ -79,3 +79,7 @@ controles ate 900px e marca compacta ate 560px, preservando a
 identidade. Reverificado em 320, 390, 430, 768, 1024 e 1280px e nas
 paisagens de celular e tablet, sem rolagem horizontal e com todos
 os controles visiveis.
+
+## Frente B em 2026-12-28: vereditos ESP-08 a ESP-14 da torre de controle
+
+HEAD base `9f882f48e83e8faccf1b8f2b6412e4a47de05d0c`, relido no remoto antes de editar. Aplicado neste repo: construção aprovada da torre 3D registrada com achados triados (ESP-12), encarregado do artigo 41 indicado pelo fluxo do CSV que só vive no navegador (ESP-13) e lista de verificação executável da importação de entregas, linha a linha (ESP-14). Nomeado como não aplicável: Electron, porque o docs/DESKTOP.md é molde e não produto (ESP-08); firmware, porque não há aparelho, só dado de exemplo e CSV local (ESP-09); drenagem de servidor, porque a página é estática, com a decisão e o gatilho de revisão em docs/SLO.md (ESP-10); redirecionamento por parâmetro, ausente na busca, restando o frame-buster para a própria página (ESP-11).
