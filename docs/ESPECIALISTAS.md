@@ -67,3 +67,15 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `7de3230704890e54dd2
 ## ESP-01 Produto, passada de 28/12/2026
 
 Base relida no remoto antes da edição: `ead4055978f0` (`ead4055978f0bf5fe4ff7d2f219f2e6bd678a16e`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: teste de porta falsa com funcionalidade candidata específica deste produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada da porta ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, as quatro perguntas abertas, critério para resposta inválida, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; estimativa declarada como estimativa e coleta não executada registrada como tal. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Semanal 28/12/2026, frente C: botoes fora do viewport
+
+Decisao com prova visual: em 320, 390, 430 e 768px controles
+essenciais da barra superior, como pausar, velocidade e Dados,
+ficavam fora da tela num aplicativo sem rolagem de pagina, portanto
+inalcancaveis. Nao era artefato de metodo. Correcao: a barra
+superior quebra em linhas ate 1180px, com alvo de toque de 44px nos
+controles ate 900px e marca compacta ate 560px, preservando a
+identidade. Reverificado em 320, 390, 430, 768, 1024 e 1280px e nas
+paisagens de celular e tablet, sem rolagem horizontal e com todos
+os controles visiveis.

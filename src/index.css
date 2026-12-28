@@ -31,6 +31,11 @@
   --track: #eef1f6;
   --hover: #f6f8fc;
   --topbar-h: 66px;
+  --alvo-toque: 44px;
+  --respiro-compacto: 8px;
+  --respiro-lateral: 12px;
+  --logo-compacta: 32px;
+  --respiro-aba-compacta: 7px 10px;
   --topbar-bg: rgba(244, 248, 253, 0.92);
   font-family: var(--font);
   color: var(--text);
@@ -368,6 +373,13 @@ svg { flex: none; }
   .brand { width: auto; }
   .brand__sub { display: none; }
   .timectl input[type="range"] { width: 100px; }
+  /* A barra superior quebra em linhas: nenhum controle essencial fica
+     fora da tela sem rolagem que o alcance (semanal 28/12). */
+  .topbar {
+    flex-wrap: wrap; height: auto; min-height: var(--topbar-h);
+    padding-top: var(--respiro-compacto); padding-bottom: var(--respiro-compacto);
+    row-gap: var(--respiro-compacto);
+  }
 }
 @media (max-width: 900px) {
   .tracker, .mapctl { display: none; }
@@ -377,6 +389,19 @@ svg { flex: none; }
   .fleet { left: 12px; right: 12px; width: auto; }
   .tb-user__text { display: none; }
   .timectl input[type="range"] { display: none; }
+  .view-switch button { min-height: var(--alvo-toque); }
+  .timectl__btn { width: var(--alvo-toque); height: var(--alvo-toque); }
+  .timectl select { height: var(--alvo-toque); }
+  .tb-btn { height: var(--alvo-toque); }
+}
+@media (max-width: 560px) {
+  .topbar { padding-left: var(--respiro-lateral); padding-right: var(--respiro-lateral); gap: var(--respiro-compacto); }
+  .brand { gap: var(--respiro-compacto); }
+  /* O subtitulo tem display inline no componente; sem isto a marca
+     empurra a troca de visao para fora dos 320px. */
+  .brand__sub { display: none !important; }
+  .brand__logo { width: var(--logo-compacta); height: var(--logo-compacta); }
+  .view-switch button { padding: var(--respiro-aba-compacta); }
 }
 
 @media (prefers-reduced-motion: reduce) {
