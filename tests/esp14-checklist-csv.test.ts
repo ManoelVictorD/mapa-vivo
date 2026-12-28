@@ -32,8 +32,7 @@ const LISTA = [
   {
     item: 'cabeçalho incompleto nomeia a coluna que falta',
     verificar: () => {
-      const r = parseDeliveriesCsv('id,origem
-ENT-001,cd-central');
+      const r = parseDeliveriesCsv('id,origem\nENT-001,cd-central');
       expect(r.deliveries).toHaveLength(0);
       expect(r.errors[0]).toContain('Cabeçalho incompleto');
     },
