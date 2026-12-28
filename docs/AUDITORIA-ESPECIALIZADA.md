@@ -42,3 +42,8 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 - Causa/correcao: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; preventivo race de caminho em scripts/format-check.mjs, scripts/lint-real.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida (format ok: 60 arquivos; lint ok: 9 arquivos).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+
+## 2026-12-28, auditoria especializada 05:30 (axe nas 10 larguras da matriz)
+
+- Reprovação corrigida na mesma passada: AUD-04 axe serious scrollable-region-focusable em celular paisagem (844x390): painel de detalhes rolável sem foco de teclado. Correção em `src/App.tsx`; re-verificação por axe na largura reprovada e CI do novo HEAD registrados na evidência da auditoria do dia (goal seven-per-day-github-projects-program, hidden_files/auditoria-especializada-2026-12-28-0530/).

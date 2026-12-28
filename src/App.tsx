@@ -333,7 +333,7 @@ export default function App() {
           </div>
 
           {/* Painel de detalhes (direita, 336px) */}
-          <aside className="hud-region detail" aria-label="Detalhes">
+          <aside className="hud-region detail" aria-label="Detalhes" tabIndex={0}>
             <div className="card detail__card">
               {selectedWarehouse && (
                 <>
