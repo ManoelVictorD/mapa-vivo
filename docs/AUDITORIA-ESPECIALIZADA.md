@@ -64,3 +64,26 @@ parecidos e diferenciação em `docs/DESIGN.md`.
   seven-per-day-github-projects-program,
   hidden_files/auditoria-especializada-2026-12-29-0530/): captura ao
   vivo pos-deploy sem sobreposicao e botao Docas alcancavel.
+
+## 2026-12-29, auditoria especializada 05:30 (KPIs cortados em retrato pequeno, cobranca do cetico)
+
+- Reprovacao corrigida na mesma passada: AUD-02 em retrato pequeno
+  (320, 390 e 430px): a faixa de KPIs (`.hud-region.kpis`) terminava
+  em x=444 e o segundo card (Caminhoes em rota, x 234-444) ficava
+  cortado fora da tela, sem ancestral rolavel. Causa: abaixo de 900px
+  o terceiro KPI some, mas os dois restantes mantinham a largura fixa
+  de 210px do desenho desktop (12 + 210 + 11,5 + 210 = 443,5).
+- Correcao em `src/index.css`, so com tokens existentes (design-lint
+  sem valor cru novo, baseline inalterada): ate 470px a faixa ocupa a
+  largura util (`right: var(--respiro-lateral)`) e os cards dividem o
+  espaco em partes iguais (`flex: 1 1 0; min-width: 0`), com icone
+  compacto (`--logo-compacta`) e reticencias de seguranca em titulo e
+  delta; ate 380px o icone sai para o titulo e o valor caberem
+  inteiros em 320px. Acima de 470px nada muda.
+- Re-verificacao com o CSS real renderizado em Chromium headless:
+  faixa terminando em x=308 (320px), x=378 (390px) e x=418 (430px),
+  sempre 12px da borda direita, titulos sem truncamento
+  (scrollWidth igual a clientWidth) e 480/768px inalterados.
+  Evidencia da captura original em hidden_files da auditoria do dia
+  (goal seven-per-day-github-projects-program,
+  hidden_files/auditoria-especializada-2026-12-29-0530/captura-pages.json).

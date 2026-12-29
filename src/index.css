@@ -411,6 +411,26 @@ svg { flex: none; }
   .brand__logo { width: var(--logo-compacta); height: var(--logo-compacta); }
   .view-switch button { padding: var(--respiro-aba-compacta); }
 }
+@media (max-width: 470px) {
+  /* Retrato pequeno (320 a 430px): os dois KPI visiveis de 210px
+     somavam 444px e o segundo card saia da tela sem rolagem que o
+     alcancasse (auditoria especializada 2026-12-29, AUD-02, cobranca
+     do cetico). A faixa passa a ocupar a largura util e os cards
+     dividem o espaco em partes iguais, encolhendo sem corte. */
+  .kpis { right: var(--respiro-lateral); gap: var(--respiro-compacto); }
+  .kpi {
+    flex: 1 1 0; min-width: 0; width: auto;
+    gap: var(--respiro-compacto); padding: 0 var(--respiro-compacto);
+  }
+  .kpi__tile { width: var(--logo-compacta); height: var(--logo-compacta); }
+  .kpi__title { overflow: hidden; text-overflow: ellipsis; }
+  .kpi__delta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 380px) {
+  /* Em 320px o icone roubaria a largura do titulo e do valor: o card
+     fica so com texto, inteiro e legivel, sem reticencias no titulo. */
+  .kpi__tile { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
