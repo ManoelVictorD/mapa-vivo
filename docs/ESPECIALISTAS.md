@@ -83,3 +83,31 @@ os controles visiveis.
 ## Frente B em 2026-12-28: vereditos ESP-08 a ESP-14 da torre de controle
 
 HEAD base `9f882f48e83e8faccf1b8f2b6412e4a47de05d0c`, relido no remoto antes de editar. Aplicado neste repo: construção aprovada da torre 3D registrada com achados triados (ESP-12), encarregado do artigo 41 indicado pelo fluxo do CSV que só vive no navegador (ESP-13) e lista de verificação executável da importação de entregas, linha a linha (ESP-14). Nomeado como não aplicável: Electron, porque o docs/DESKTOP.md é molde e não produto (ESP-08); firmware, porque não há aparelho, só dado de exemplo e CSV local (ESP-09); drenagem de servidor, porque a página é estática, com a decisão e o gatilho de revisão em docs/SLO.md (ESP-10); redirecionamento por parâmetro, ausente na busca, restando o frame-buster para a própria página (ESP-11).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Pátio 3D e mapa em canvas, sem imagem |
+| ESP-16 título por vista | PASSA | Título por vista e por aba da frota |
+| ESP-17 exceção não ignorada | PASSA | Navegação da QA registra a falha |
+| ESP-18 ambiente documentado | PASSA | .env.example novo, .gitignore já protegia |
+| ESP-19 revisão de dependência | PASSA | Severidade alta acrescentada ao job |
+| ESP-20 alerta acionável | PASSA | Critério próprio no docs/SLO.md |
+| ESP-21 esquema de dados de modelo | N/A | Simulação determinística, sem modelo |
+
+O pátio 3D e o mapa vivo são canvas e vetor, e os painéis são
+tabelas: a busca por imagem de conteúdo na página voltou vazia, sem
+superfície para srcset e sizes (ESP-15). A torre ganhou título
+descritivo que acompanha a vista, pátio ou mapa, e a aba da frota,
+caminhões, regiões ou docas (ESP-16). A navegação inicial da QA
+visual que devolvia nulo em silêncio agora registra aviso nomeado e
+segue devolvendo nulo para o fluxo de espera (ESP-17). Nasceu o
+.env.example com as variáveis de QA e de captura, sem valor real, e
+a proteção do .gitignore já existia com a exceção do exemplo
+(ESP-18). O job de revisão de dependência ganhou o bloqueio em
+severidade alta que faltava, mantendo pull request apenas e ação
+fixada por SHA completo (ESP-19). O critério de chamado do SLO trata
+do estado trocado da frota na tela publicada (ESP-20). A operação é
+simulação determinística derivada do instante, sem treino nem
+inferência, portanto sem esquema de dados de modelo (ESP-21).

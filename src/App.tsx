@@ -111,6 +111,20 @@ export default function App() {
     [sim.deliveries, timeMin],
   );
 
+  // ESP-16 (2026-12-29): titulo descritivo por vista e por aba da
+  // frota, para a aba do navegador e o leitor de tela localizarem a
+  // pessoa dentro da torre de controle.
+  useEffect(() => {
+    const vista = view === 'patio' ? 'Pátio 3D' : 'Mapa vivo';
+    const aba =
+      fleetTab === 'trucks'
+        ? 'caminhões'
+        : fleetTab === 'regions'
+          ? 'regiões'
+          : 'docas';
+    document.title = `VivaLog: ${vista}, frota por ${aba} | Logística em tempo real`;
+  }, [view, fleetTab]);
+
   useEffect(() => {
     if (!playing) return;
     const id = window.setInterval(() => {
