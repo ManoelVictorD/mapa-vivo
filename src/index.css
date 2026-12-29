@@ -36,6 +36,7 @@
   --respiro-lateral: 12px;
   --logo-compacta: 32px;
   --respiro-aba-compacta: 7px 10px;
+  --largura-detalhe: 336px;
   --topbar-bg: rgba(244, 248, 253, 0.92);
   font-family: var(--font);
   color: var(--text);
@@ -222,7 +223,7 @@ svg { flex: none; }
 .mapctl__sep { flex: none; height: 1px; margin: 4px 11px; background: #eef1f6; }
 
 /* ── painel de detalhes (direita, 336px) ─────────────────────── */
-.detail { top: 12px; right: 26px; width: 336px; z-index: 3; max-height: calc(100% - 170px); overflow-y: auto; }
+.detail { top: 12px; right: 26px; width: var(--largura-detalhe); z-index: 3; max-height: calc(100% - 170px); overflow-y: auto; }
 .detail__card { padding: 12px 15px 12px 16px; }
 .detail__head { display: flex; align-items: flex-start; gap: 11px; }
 .detail__tile {
@@ -393,6 +394,13 @@ svg { flex: none; }
   .timectl__btn { width: var(--alvo-toque); height: var(--alvo-toque); }
   .timectl select { height: var(--alvo-toque); }
   .tb-btn { height: var(--alvo-toque); }
+}
+@media (max-width: 900px) and (max-height: 500px) {
+  /* Celular em paisagem: o painel de detalhes (direita) cobria as abas
+     da frota em largura total e o botao Docas ficava inalcancavel
+     (auditoria especializada 2026-12-29, AUD-02/AUD-03). A frota
+     reserva a faixa do painel em vez de passar por baixo dele. */
+  .fleet { right: auto; width: calc(100% - var(--largura-detalhe)); }
 }
 @media (max-width: 560px) {
   .topbar { padding-left: var(--respiro-lateral); padding-right: var(--respiro-lateral); gap: var(--respiro-compacto); }
