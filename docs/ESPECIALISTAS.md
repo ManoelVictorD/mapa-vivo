@@ -111,3 +111,7 @@ fixada por SHA completo (ESP-19). O critério de chamado do SLO trata
 do estado trocado da frota na tela publicada (ESP-20). A operação é
 simulação determinística derivada do instante, sem treino nem
 inferência, portanto sem esquema de dados de modelo (ESP-21).
+
+## ESP-01 Produto, passada de 30/12/2026
+
+Base relida no remoto antes da edição: `f6090b7e20b8` (`f6090b7e20b8e377d907cdad31615d0db0de4f93`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: análise conjunta de escolha com atributos e níveis reais deste produto, perfis completos combinados, proibição declarada antes de montar os perfis, tarefa de escolha com opção de não escolher nenhum, hipótese registrada antes da coleta, amostra alvo declarada como estimativa, utilidades parciais e importância relativa só após a coleta, simulação só dentro dos níveis testados e decisão cruzada com custo e teste real de compra. Registro declarado NÃO executado e sem coleta até rodar; nenhum número, demanda, preferência ou preço inventado como fato. Vereditos existentes das demais disciplinas preservados sem alteração.
