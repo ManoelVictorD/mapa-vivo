@@ -61,6 +61,7 @@
     "maplibre-gl": "5.24.1",
     "@loaders.gl/compression": {
       "fflate": "0.7.5"
-    }
+    },
+    "minimatch@^11.0.0": "^11.0.31"
   }
 }
