@@ -142,3 +142,32 @@ Hipótese declarada antes da coleta: dados reais conectados pesam mais que a cen
 Amostra alvo: estimativa de planejamento: 25 pessoas válidas do perfil acima, antes de ler qualquer utilidade. É estimativa de planejamento declarada como estimativa, não contagem de gente já ouvida.
 Leitura, só depois da coleta: utilidades parciais por nível de cada atributo e importância relativa de cada atributo calculadas das escolhas, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com custo de construir e manter cada nível e com teste real de compra, porque escolha declarada em tarefa não é compra.
 Registro: análise NÃO executada até 30/12/2026, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+## Priorização MoSCoW por prazo fixo, 31/12/2026
+
+Prazo fechado nomeado: a torre de controle logística demonstrável de ponta a ponta no navegador, com cena 3D e mapa vivo rodando a simulação do dia, fechada em cinco semanas contadas da abertura do ciclo de entrega. A data desse marco não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada aqui como fato: o marco é a entrega do próprio produto, e a classificação vale para esse prazo.
+
+Repartição do esforço do prazo: Must Have com 52 por cento, abaixo do teto de sessenta por cento; Should Have com 28 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+### Must Have, sem o qual a entrega não sai neste prazo
+
+- cena 3D com armazéns, caminhões, docas e empilhadeiras clicáveis refletindo a simulação ao vivo: é a peça central da promessa; sem ela sobra painel plano igual ao relatório estático que o produto critica.
+- mapa vivo com cada entrega como arco animado e densidade em hexágonos, atualizado junto da cena: sem o recorte geográfico o gestor não enxerga onde a operação aperta, e a torre perde o sentido.
+- rótulo visível separando dado de demonstração de qualquer dado real conectado: número de exemplo lido como operação real induz decisão errada, e confiança quebrada inviabiliza a entrega.
+
+### Should Have, importante e cortável se o prazo apertar
+
+- controle de tempo para rebobinar o dia inteiro da operação: ajuda a investigar o gargalo depois do fato, mas a visão ao vivo já entrega o acompanhamento.
+- painel lateral com estoque e carga atualizando quando o caminhão sai: completa a leitura da doca, sem ser condição para a cena e o mapa funcionarem.
+
+### Could Have, contingência em torno de vinte por cento do esforço
+
+- comparação do dia atual com o dia anterior lado a lado: útil para rotina de gestão e candidata natural à folga de contingência do ciclo.
+- filtro por centro de distribuição e por transportadora na cena: refina a leitura em operação grande, mas a visão completa já serve à demonstração.
+
+### Won't Have this time, exclusão registrada para este prazo
+
+- integração com sistema real de gestão de transporte de cliente nomeado: exclusão registrada para este prazo: nenhum cliente nem contrato sustenta essa integração agora, e inventar integração seria promessa sem base.
+- roteirização automática de entregas com otimização de rota: exclusão registrada para este prazo: a torre enxerga a operação, não decide a rota, e misturar os dois estoura o ciclo fechado.
+
+Se a cena 3D consumir mais tempo que o previsto, saem filtros e comparações antes de qualquer corte no núcleo, porque o escopo cede e o prazo do marco fica. Mudança de categoria só vale com registro datado nesta seção, e o que foi excluído não retorna por pedido informal no meio do ciclo.
