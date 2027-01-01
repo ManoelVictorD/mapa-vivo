@@ -171,3 +171,43 @@ Repartição do esforço do prazo: Must Have com 52 por cento, abaixo do teto de
 - roteirização automática de entregas com otimização de rota: exclusão registrada para este prazo: a torre enxerga a operação, não decide a rota, e misturar os dois estoura o ciclo fechado.
 
 Se a cena 3D consumir mais tempo que o previsto, saem filtros e comparações antes de qualquer corte no núcleo, porque o escopo cede e o prazo do marco fica. Mudança de categoria só vale com registro datado nesta seção, e o que foi excluído não retorna por pedido informal no meio do ciclo.
+
+## Pontuação RICE e OKR, 01/01/2027
+
+### Pontuação RICE das iniciativas candidatas (A198)
+
+A torre de controle só ganha do relatório estático quando o gestor enxerga onde a operação aperta antes do prazo estourar. As candidatas de evolução foram pontuadas por esse ganho de leitura, e não pelo brilho visual da cena 3D.
+
+Período nomeado: trimestre. Alcance em sessões de gestão estimadas no cenário de planejamento: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| exportação do relatório do dia em PDF e CSV com o recorte por região | 460 | 1 | 80 por cento | 0,5 | 736 |
+| alertas de região crítica e centro de distribuição sobrecarregado com registro do evento | 420 | 2 | 80 por cento | 1,5 | 448 |
+| dados ao vivo por planilha e webhook de rastreador, substituindo a simulação com rótulo de origem | 500 | 3 | 50 por cento | 3 | 250 |
+| comparação de vários dias com tendência semanal de prazo e atraso | 300 | 1 | 80 por cento | 1 | 240 |
+| rotas reais por vias com OSRM ou Valhalla em vez de interpolação reta | 380 | 2 | 50 por cento | 2,5 | 152 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- exportação do relatório do dia em PDF e CSV com o recorte por região: leva a leitura da torre para a reunião e para o arquivo sem captura de tela.
+- alertas de região crítica e centro de distribuição sobrecarregado com registro do evento: avisa onde apertou em vez de esperar o gestor procurar na cena.
+- dados ao vivo por planilha e webhook de rastreador, substituindo a simulação com rótulo de origem: é o salto de demonstração para operação, e também o esforço maior da lista.
+- comparação de vários dias com tendência semanal de prazo e atraso: separa dia ruim de problema crônico da região.
+- rotas reais por vias com OSRM ou Valhalla em vez de interpolação reta: aproxima o arco do caminho de verdade, com custo alto de integração.
+
+Ordenação resultante: 1º exportação do relatório do dia em PDF e CSV com o recorte por região (736); 2º alertas de região crítica e centro de distribuição sobrecarregado com registro do evento (448); 3º dados ao vivo por planilha e webhook de rastreador, substituindo a simulação com rótulo de origem (250); 4º comparação de vários dias com tendência semanal de prazo e atraso (240); 5º rotas reais por vias com OSRM ou Valhalla em vez de interpolação reta (152). Limiar de corte deste ciclo: pontuação de 245 ou mais entra no próximo ciclo, o que seleciona 3 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo (A202)
+
+O objetivo do ciclo é leitura confiável sob pressão: gargalo visível num relance e nenhuma confusão entre entrega sintética e operação real. Cena bonita que induz decisão errada é fracasso, não sucesso parcial.
+
+Ciclo declarado: primeiro trimestre de 2027. Objetivo qualitativo: gestor enxerga o gargalo da operação num relance, sem confundir dado de demonstração com dado real.
+
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje, e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: visões com origem do dado rotulada quando o CSV próprio substitui a demonstração. Partida: 96 entregas sintéticas de BH e região metropolitana, 4 centros e 12 caminhões na cena. Meta: 100 por cento das visões rotuladas com a origem após carregar CSV próprio. Evidência: conferência visual e teste da troca de fonte de dados.
+- Resultado-chave 2: controles de tempo operáveis por teclado com pausa e rebobinagem do dia. Partida: velocidades de 1, 4 e 16 vezes existentes no controle de tempo. Meta: 3 velocidades, pausa e rebobinagem provadas só com teclado. Evidência: teste de teclado registrado e captura conferida como espectador.
+- Resultado-chave 3: indicadores por região com tabela equivalente acessível ao lado do gráfico. Partida: 4 indicadores existentes: prazo médio, atraso, custo e percentual no prazo. Meta: 4 de 4 indicadores com tabela equivalente conferida. Evidência: auditoria de acessibilidade e leitura da tabela sem a cena 3D.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
